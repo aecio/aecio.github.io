@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
+    <meta name="description" content="{{#page.description}}{{ page.description }}{{/page.description}}{{^page.description}}Aécio Santos is a Postdoctoral Researcher in the Database Architectures group at CWI in Amsterdam, working on data management and AI.{{/page.description}}" />
+    <meta name="author" content="Aécio Santos" />
 
     <title>{{#page.title}}{{ page.title }} | {{/page.title}}Aécio Santos</title>
 
@@ -218,6 +218,20 @@
             <div class="d-flex flex-column">
               <!-- <button class="btn btn--inverse">Follow</button> -->
               <div class="author__links">
+                <div>
+                  <a id="email-link" href="#">
+                    <i class="fa fa-envelope black-icon"></i>
+                    <span id="email-text">asrs [at] cwi.nl</span>
+                  </a>
+                  <script>
+                    (function () {
+                      var addr = ['asrs', 'cwi.nl'].join('@');
+                      var link = document.getElementById('email-link');
+                      link.href = 'mailto:' + addr;
+                      document.getElementById('email-text').textContent = 'Email';
+                    })();
+                  </script>
+                </div>
                 <div class="d-flex flex-row">
                   <a target="_blank" href="https://maps.app.goo.gl/XidsJF9sHgbKcSFUA">
                     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -356,23 +370,5 @@
       crossorigin="anonymous"
     ></script>
 
-    <script>
-      (function (i, s, o, g, r, a, m) {
-        i['GoogleAnalyticsObject'] = r;
-        (i[r] =
-          i[r] ||
-          function () {
-            (i[r].q = i[r].q || []).push(arguments);
-          }),
-          (i[r].l = 1 * new Date());
-        (a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]);
-        a.async = 1;
-        a.src = g;
-        m.parentNode.insertBefore(a, m);
-      })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
-
-      ga('create', 'UA-48647925-1', 'auto');
-      ga('send', 'pageview');
-    </script>
   </body>
 </html>
