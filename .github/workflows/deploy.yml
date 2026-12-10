@@ -1,0 +1,76 @@
+# Builds the site with sitegen and deploys it to GitHub Pages.
+name: Deploy site
+
+on:
+  push:
+    branches:
+      - src
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one deployment at a time; don't cancel a deployment in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Branch, tag, or commit SHA of aecio/sitegen to build the site with.
+  SITEGEN_REF: main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site source
+        uses: actions/checkout@v5
+        with:
+          path: site
+
+      - name: Checkout sitegen
+        uses: actions/checkout@v5
+        with:
+          repository: aecio/sitegen
+          ref: ${{ env.SITEGEN_REF }}
+          path: sitegen
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build sitegen
+        working-directory: sitegen
+        run: ./gradlew --no-daemon installDist
+
+      - name: Build site
+        working-directory: site
+        run: |
+          rm -rf output
+          ../sitegen/build/install/sitegen/bin/sitegen build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/output
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
