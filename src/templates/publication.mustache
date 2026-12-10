@@ -1,0 +1,66 @@
+    <li class="publication" style="padding: 10px 0px">
+      <b class="pub-title">{{{title}}}</b><br/>
+      <span class="pub-authors">{{{authors}}}</span><br/>
+      {{#venue}}
+      <em class="badge badge-secondary pub-series">{{{series}}}</em> <span class="pub-venue">{{{venue}}}</span><br/>
+      {{/venue}}
+      <small class="pub-comments">{{{comments}}}</small>
+      <div class="mt-2" style="display:flex">
+        <div class="btn-group_" role="group" aria-label="Paper download options">
+          {{#arxiv_url}}
+          <a class="btn btn-outline-primary" href="{{ arxiv_url }}" target="_blank">
+            <i class="fa fa-file"></i>
+            Arxiv
+          </a>
+          {{/arxiv_url}}
+          {{#pdf_url}}
+          <a class="btn btn-outline-primary" href="{{ pdf_url }}" target="_blank">
+            <i class="fa fa-file-pdf"></i>
+            PDF
+          </a>
+          {{/pdf_url}}
+          {{#acmdl_url}}
+          <a class="btn btn-outline-primary" href="{{ acmdl_url }}" target="_blank" referrerpolicy="no-referrer-when-downgrade">
+            <i class="fa fa-book-atlas"></i>
+            ACM DL
+          </a>
+          {{/acmdl_url}}
+          {{#ieee_url}}
+          <a class="btn btn-outline-primary" href="{{ ieee_url }}" target="_blank">
+            <i class="fa fa-book-atlas"></i>
+            IEEE Xplore
+          </a>
+          {{/ieee_url}}
+          {{#siam_url}}
+          <a class="btn btn-outline-primary" href="{{ siam_url }}" target="_blank">
+            <i class="fa fa-book-atlas"></i>
+            SIAM
+          </a>
+          {{/siam_url}}
+          {{#springer_url}}
+          <a class="btn btn-outline-primary" href="{{ springer_url }}" target="_blank">
+            <i class="fa fa-book-atlas"></i>
+            Springer
+          </a>
+          {{/springer_url}}
+          {{#scidirect_url}}
+          <a class="btn btn-outline-primary" href="{{ scidirect_url }}" target="_blank">
+            <i class="fa fa-book-atlas"></i>
+            Science Direct
+          </a>
+          {{/scidirect_url}}
+          {{#code_url}}
+          <a class="btn btn-outline-primary" href="{{ code_url }}" target="_blank">
+            <i class="fa fa-code"></i>
+            Source Code
+          </a>
+          {{/code_url}}
+          {{#slides_url}}
+          <a class="btn btn-outline-primary" href="{{ slides_url }}" target="_blank">
+            <i class="fa fa-file-powerpoint"></i>
+            Slides
+          </a>
+          {{/slides_url}}
+        </div>
+      </div>
+    </li>
