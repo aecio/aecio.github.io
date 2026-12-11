@@ -1,26 +1,62 @@
 ---
-title: Research Projects
+title: Research Projects, Software, and Data
 author: Aécio Santos
 permalink: /projects/
 ---
-<h1>Research Projects</h1>
+<h1>Research Projects, Software, and Data</h1>
 
 <section class="project">
   <h2>Simplifying Data Integration with AI</h2>
+  <div class="project-tags">
+    <a class="pub-tag" href="/publications/?area=Data%20Integration" title="See all Data Integration papers">Data Integration</a>
+    <a class="pub-tag" href="/publications/?area=LLMs%20%26%20Agents" title="See all LLMs &amp; Agents papers">LLMs &amp; Agents</a>
+  </div>
   <p>
-    Data integration is an arduous and time-consuming task. To address this, we developed tools to make integrating complex datasets easier. This includes <a href="https://github.com/VIDA-NYU/bdi-kit" target="_blank">bdi-kit</a>, a Python library packed with modern tools for tasks like matching different table schemas and standardizing values. Building on that, we created <i>Harmonia</i>, an intelligent agent that uses Large Language Models (LLMs) to automatically figure out how to combine datasets, working interactively with the user to get the job done right. This work helps researchers spend less time wrangling data and more time making discoveries, and it's part of the ARPA-H Biomedical Data Fabric and DARPA ASKEM initiatives.
+    Data integration is an arduous and time-consuming task. To address this, we developed tools to make integrating complex datasets easier. This includes <a href="https://github.com/VIDA-NYU/bdi-kit" target="_blank">BDI-Kit</a>, a Python library packed with modern tools for tasks like matching different table schemas and standardizing values. Building on that, we created <a href="https://github.com/VIDA-NYU/harmonia" target="_blank">Harmonia</a>, an intelligent agent that uses Large Language Models (LLMs) to automatically figure out how to combine datasets, working interactively with the user to get the job done right. To evaluate schema matching methods on real biomedical data, we also released GDC-SM, a benchmark that pairs tables from ten published cancer studies with the <a href="https://gdc.cancer.gov/" target="_blank">Genomic Data Commons (GDC)</a> data model, along with manually annotated ground-truth matches. This work helps researchers spend less time wrangling data and more time making discoveries, and it's part of the ARPA-H Biomedical Data Fabric and DARPA ASKEM initiatives.
   </p>
   <div class="project-links">
-    <span class="project-links-label">Resources</span>
-    <div class="project-links-items">
-      <a class="btn" href="https://github.com/VIDA-NYU/bdikit-beaker" target="_blank"><i class="fa-brands fa-github"></i>Harmonia GitHub</a>
-      <a class="btn" href="https://github.com/VIDA-NYU/bdi-kit" target="_blank"><i class="fa-brands fa-github"></i>bdi-kit GitHub</a>
-      <a class="btn" href="https://bdi-kit.readthedocs.io" target="_blank"><i class="fa-brands fa-readme"></i>bdi-kit Docs</a>
+    <span class="project-links-label">Software</span>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">BDI-Kit</span>
+          <span class="artifact-meta">Python library · Apache-2.0</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://github.com/VIDA-NYU/bdi-kit" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+          <a class="btn" href="https://bdi-kit.readthedocs.io" target="_blank"><i class="fa-brands fa-readme"></i>Docs</a>
+          <a class="btn" href="https://pypi.org/project/bdi-kit/" target="_blank"><i class="fa-brands fa-python"></i>PyPI</a>
+        </span>
+      </div>
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">Harmonia</span>
+          <span class="artifact-meta">LLM agent · MIT</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://github.com/VIDA-NYU/harmonia" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="project-links">
+    <span class="project-links-label">Data</span>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">GDC-SM</span>
+          <span class="artifact-meta">Benchmark dataset · CC BY 4.0</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://doi.org/10.5281/zenodo.14963588" target="_blank"><i class="fa-solid fa-database"></i>Zenodo</a>
+        </span>
+      </div>
     </div>
   </div>
   <div class="project-links">
     <span class="project-links-label">Papers</span>
     <div class="project-links-items">
+      <a class="btn" href="https://doi.org/10.1016/j.patter.2025.101470" target="_blank"><i class="fa-solid fa-file-lines"></i><b>Patterns</b> BDI-Kit Toolkit</a>
       <a class="btn" href="https://arxiv.org/abs/2502.07132" target="_blank"><i class="fa-solid fa-file-lines"></i><b>NOVAS'25</b> Data Harmonization Agent</a>
       <a class="btn" href="https://arxiv.org/abs/2412.08194" target="_blank"><i class="fa-solid fa-file-lines"></i><b>VLDB'25</b> Magneto - Schema Matching</a>
     </div>
@@ -29,14 +65,25 @@ permalink: /projects/
 
 <section class="project">
   <h2>Finding the Right Data for Better Machine Learning</h2>
+  <div class="project-tags">
+    <a class="pub-tag" href="/publications/?area=Data%20Discovery" title="See all Data Discovery papers">Data Discovery</a>
+  </div>
   <p>
     Finding relevant data to improve machine learning models or data analysis can be tough. To tackle this, we designed and built Auctus, a search engine specifically for datasets. Unlike typical search tools that just look at metadata, Auctus can find datasets that can be joined or combined with your existing data, or datasets relevant to specific times and locations. Making this efficient required developing new, fast algorithms using techniques like sketching and hashing to quickly find relationships between huge amounts of data. This project was supported by DARPA and the National Science Foundation (NSF).
   </p>
   <div class="project-links">
-    <span class="project-links-label">Resources</span>
-    <div class="project-links-items">
-      <a class="btn" href="https://auctus.vida-nyu.org/" target="_blank"><i class="fa-solid fa-globe"></i>auctus.vida-nyu.org</a>
-      <a class="btn" href="https://gitlab.com/ViDA-NYU/auctus/auctus" target="_blank"><i class="fa-brands fa-gitlab"></i>Code (GitLab)</a>
+    <span class="project-links-label">Software</span>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">Auctus</span>
+          <span class="artifact-meta">Search engine · Apache-2.0</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://auctus.vida-nyu.org/" target="_blank"><i class="fa-solid fa-globe"></i>Website</a>
+          <a class="btn" href="https://gitlab.com/ViDA-NYU/auctus/auctus" target="_blank"><i class="fa-brands fa-gitlab"></i>GitLab</a>
+        </span>
+      </div>
     </div>
   </div>
   <div class="project-links">
@@ -53,9 +100,35 @@ permalink: /projects/
 
 <section class="project">
   <h2>Efficient Algorithms for Large-Scale Data Analysis</h2>
+  <div class="project-tags">
+    <a class="pub-tag" href="/publications/?area=Sketching%20%26%20Algorithms" title="See all Sketching &amp; Algorithms papers">Sketching &amp; Algorithms</a>
+  </div>
   <p>
     A core part of my research focuses on creating algorithms that can handle the massive scale of modern data efficiently. I've developed and analyzed novel randomized methods (<em>sketching algorithms</em>) to quickly estimate important relationships within and between datasets. This includes techniques for finding correlated attributes across different tables, estimating how much information different attributes share (mutual information), and estimating inner products using sampling methods like weighted minwise hashing and priority sampling. These algorithms are crucial for making systems like the Auctus dataset search engine fast and scalable.
   </p>
+  <div class="project-links">
+    <span class="project-links-label">Software</span>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">Correlation Sketches</span>
+          <span class="artifact-meta">Java library · Apache-2.0</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://github.com/aecio/correlation-sketches" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+        </span>
+      </div>
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">Inner Product Sketching</span>
+          <span class="artifact-meta">Python · VLDB'24 paper code</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://github.com/VIDA-NYU/SamplingMethodsForInnerProductSketching" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+        </span>
+      </div>
+    </div>
+  </div>
   <div class="project-links">
     <span class="project-links-label">Papers</span>
     <div class="project-links-items">
@@ -71,14 +144,42 @@ permalink: /projects/
 
 <section class="project">
   <h2>Making Machine Learning Accessible to Everyone</h2>
+  <div class="project-tags">
+    <a class="pub-tag" href="/publications/?area=AutoML" title="See all AutoML papers">AutoML</a>
+    <a class="pub-tag" href="/publications/?area=Human-in-the-Loop" title="See all Human-in-the-Loop papers">Human-in-the-Loop</a>
+  </div>
   <p>
-    Machine learning shouldn't just be for experts. I helped create Visus, an interactive system designed to empower subject-matter experts—people who know their field but aren't necessarily data scientists—to build their own ML models without writing any code. The goal was to make model building faster and more accessible, boosting productivity for everyone involved. Visus was developed as part of DARPA's Data-Driven Discovery of Models (D3M) program and our work was featured in Science Magazine.
+    Machine learning shouldn't just be for experts. I helped create Visus, an interactive system designed to empower subject-matter experts—people who know their field but aren't necessarily data scientists—to build their own ML models without writing any code. The goal was to make model building faster and more accessible, boosting productivity for everyone involved. Visus was developed as part of DARPA's Data-Driven Discovery of Models (D3M) program and our work was featured in Science Magazine. We also released Alpha-AutoML, a Python library that automatically generates end-to-end machine learning pipelines.
   </p>
   <div class="project-links">
-    <span class="project-links-label">Resources</span>
+    <span class="project-links-label">Software</span>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">Visus</span>
+          <span class="artifact-meta">Web application · BSD-3-Clause</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://gitlab.com/ViDA-NYU/d3m/ta3/" target="_blank"><i class="fa-brands fa-gitlab"></i>GitLab</a>
+        </span>
+      </div>
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">Alpha-AutoML</span>
+          <span class="artifact-meta">Python library · Apache-2.0</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://github.com/VIDA-NYU/alpha-automl" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+          <a class="btn" href="https://alpha-automl.readthedocs.io/" target="_blank"><i class="fa-brands fa-readme"></i>Docs</a>
+          <a class="btn" href="https://pypi.org/project/alpha-automl/" target="_blank"><i class="fa-brands fa-python"></i>PyPI</a>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="project-links">
+    <span class="project-links-label">Press</span>
     <div class="project-links-items">
       <a class="btn" href="http://bit.ly/3sZ1tbN" target="_blank"><i class="fa-solid fa-newspaper"></i>Science Magazine Feature</a>
-      <a class="btn" href="https://gitlab.com/ViDA-NYU/d3m/ta3/" target="_blank"><i class="fa-brands fa-gitlab"></i>Visus Code (GitLab)</a>
     </div>
   </div>
   <div class="project-links">
@@ -92,13 +193,26 @@ permalink: /projects/
 
 <section class="project">
   <h2>ACHE: A Smarter Web Crawler for Focused Discovery</h2>
+  <div class="project-tags">
+    <a class="pub-tag" href="/publications/?area=Web%20Crawling%20%26%20Search" title="See all Web Crawling &amp; Search papers">Web Crawling &amp; Search</a>
+  </div>
   <p>
     Standard web crawlers collect all kinds of pages, but often you need specific information from particular corners of the web. I led the development of ACHE, an open-source web crawler designed to intelligently focus on specific topics or domains. It was a key technology developed during the DARPA Memex program, which aimed to improve domain-specific web search and indexing and was notably used in efforts against human trafficking. ACHE has been widely adopted since its release, used by various companies and downloaded thousands of times.
   </p>
   <div class="project-links">
-    <span class="project-links-label">Resources</span>
-    <div class="project-links-items">
-      <a class="btn" href="https://github.com/VIDA-NYU/ache" target="_blank"><i class="fa-brands fa-github"></i>Code (GitHub)</a>
+    <span class="project-links-label">Software</span>
+    <div class="artifacts">
+      <div class="artifact">
+        <div class="artifact-info">
+          <span class="artifact-name">ACHE</span>
+          <span class="artifact-meta">Web crawler · Apache-2.0</span>
+        </div>
+        <span class="artifact-links">
+          <a class="btn" href="https://github.com/VIDA-NYU/ache" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+          <a class="btn" href="https://ache.readthedocs.io/" target="_blank"><i class="fa-brands fa-readme"></i>Docs</a>
+          <a class="btn" href="https://hub.docker.com/r/vidanyu/ache" target="_blank"><i class="fa-brands fa-docker"></i>Docker</a>
+        </span>
+      </div>
     </div>
   </div>
   <div class="project-links">

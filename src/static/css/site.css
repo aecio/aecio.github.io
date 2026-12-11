@@ -713,6 +713,54 @@ main {
   margin-bottom: 0.75rem;
 }
 
+/* research-area labels under each project title; link to the publications filter */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin: -0.25rem 0 0.7rem;
+}
+
+.project-tags .pub-tag {
+  font-size: 0.8rem;
+}
+
+/* software and datasets inside a project: name and labels on the left, links lined up on the right */
+.artifacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.artifact {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 0.35rem 1rem;
+  align-items: center;
+}
+
+.artifact-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.artifact-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.artifact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .project-links {
   display: flex;
   align-items: baseline;
@@ -865,6 +913,10 @@ main {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 760px) {
+  .artifact {
+    grid-template-columns: 1fr;
+  }
+
   .post-list li {
     grid-template-columns: 96px 1fr;
     gap: 0.9rem;
