@@ -25,6 +25,8 @@
   --tail-bright: #1fd3a9;
   --violet-bright: #a678ff;
   --sheen-bright: linear-gradient(90deg, var(--wing-bright), var(--tail-bright) 55%, var(--violet-bright));
+  /* the short bars above section headings: between the deep theme colors and the bright ones */
+  --sheen-bar: linear-gradient(90deg, #2f63d8, #0fa385 55%, #7c55dc);
   --on-ink: #f3f5f7;
   --on-ink-muted: #a9b1bb;
 
@@ -49,6 +51,7 @@
   --violet: #b59dff;
   --body-weight: 400;
   --smoothing: antialiased;
+  --sheen-bar: var(--sheen);
   color-scheme: dark;
 }
 
@@ -64,6 +67,7 @@
     --violet: #b59dff;
     --body-weight: 400;
     --smoothing: antialiased;
+    --sheen-bar: var(--sheen);
     color-scheme: dark;
   }
 }
@@ -729,7 +733,7 @@ main {
   width: 2.25rem;
   height: 3px;
   border-radius: 3px;
-  background: var(--sheen);
+  background: var(--sheen-bar);
   margin-bottom: 0.75rem;
 }
 
