@@ -8,14 +8,23 @@
 :root {
   --ink: #111316;          /* magpie black: header */
   --bg: #ffffff;           /* white belly: page background */
-  --surface: #f4f6f8;      /* cool off-white: subtle backgrounds */
-  --text: #1c2026;
-  --muted: #5d6672;
-  --line: #e2e6ea;
-  --wing: #1f4fa3;         /* iridescent wing blue: links */
-  --tail: #0d7a69;         /* tail green: secondary accent */
-  --violet: #5b3fa0;       /* violet sheen */
+  --surface: #eef1f4;      /* cool off-white: subtle backgrounds */
+  --text: #12151a;
+  --muted: #464f5a;
+  --line: #d3d9df;
+  --wing: #1a479b;         /* iridescent wing blue: links */
+  --tail: #08695a;         /* tail green: secondary accent */
+  --violet: #52359a;       /* violet sheen */
+  /* dark text on white looks thinner than light text on dark, so the light theme
+     uses a slightly heavier body weight and the system's default text smoothing */
+  --body-weight: 460;
+  --smoothing: auto;
   --sheen: linear-gradient(90deg, var(--wing), var(--tail) 55%, var(--violet));
+  /* brighter colors for accents on the black header and footer, the same in both themes */
+  --wing-bright: #4f86ff;
+  --tail-bright: #1fd3a9;
+  --violet-bright: #a678ff;
+  --sheen-bright: linear-gradient(90deg, var(--wing-bright), var(--tail-bright) 55%, var(--violet-bright));
   --on-ink: #f3f5f7;
   --on-ink-muted: #a9b1bb;
 
@@ -38,6 +47,8 @@
   --wing: #7ea6ff;
   --tail: #4fd1b5;
   --violet: #b59dff;
+  --body-weight: 400;
+  --smoothing: antialiased;
   color-scheme: dark;
 }
 
@@ -51,6 +62,8 @@
     --wing: #7ea6ff;
     --tail: #4fd1b5;
     --violet: #b59dff;
+    --body-weight: 400;
+    --smoothing: antialiased;
     color-scheme: dark;
   }
 }
@@ -74,7 +87,12 @@ body {
   line-height: 1.65;
   /* Raleway defaults to old-style figures; use lining ones for dates */
   font-variant-numeric: lining-nums;
-  -webkit-font-smoothing: antialiased;
+  font-weight: var(--body-weight);
+  -webkit-font-smoothing: var(--smoothing);
+  /* keep the footer at the bottom of the window on short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 img {
@@ -224,7 +242,7 @@ li {
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--sheen);
+  background: var(--sheen-bright);
 }
 
 .site-header .inner {
@@ -270,7 +288,7 @@ li {
 
 .site-nav a[aria-current="page"] {
   color: var(--on-ink);
-  border-bottom-color: var(--tail);
+  border-bottom-color: var(--tail-bright);
 }
 
 .theme-toggle {
@@ -298,6 +316,8 @@ li {
 /* ---------- Page layouts ---------- */
 
 main {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: var(--content);
   margin: 0 auto;
   padding: 2.25rem 1.25rem 3rem;
@@ -896,18 +916,40 @@ main {
 
 /* ---------- Footer ---------- */
 
+/* black like the header, with the same bright stripe along its top edge */
 .site-footer {
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  position: relative;
+  background: var(--ink);
+  color: var(--on-ink-muted);
   font-size: 0.85rem;
   text-align: center;
-  padding: 1.5rem 1.25rem 2rem;
+  padding: 1.75rem 1.25rem 2rem;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--sheen-bright);
 }
 
 .site-footer a {
-  color: var(--muted);
+  color: var(--on-ink);
   text-decoration: underline;
+  text-decoration-color: var(--tail-bright);
   text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration-color: var(--violet-bright);
+}
+
+.site-footer .heart {
+  color: var(--violet-bright);
 }
 
 /* ---------- Small screens ---------- */
