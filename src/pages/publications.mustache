@@ -3,6 +3,7 @@ title: Publications
 author: Aécio Santos
 permalink: /publications/
 content_type: mustache
+content_class: wide
 ---
 <!-- The list of publications is in src/data/publications.yml -->
 <div class="publications">
@@ -10,18 +11,25 @@ content_type: mustache
 <h1>Publications</h1>
 <input type="search" class="search" autofocus id="search-input" placeholder="Search publications…" aria-label="Search publications">
 
+<aside class="facets">
+  <!-- on phones the list is folded into this menu button -->
+  <button type="button" class="facets-toggle" aria-expanded="false" aria-controls="pub-filters">
+    Research area: <span class="facets-current">All</span>
+  </button>
+  <p class="facets-title" id="facets-title">Research area</p>
+  <div class="pub-filters" id="pub-filters" role="group" aria-labelledby="facets-title">
+    <button type="button" class="pub-filter" data-tag="" aria-pressed="true"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">All</span><span class="count"></span></button>
+    {{#data.publications.all_tags}}
+    <button type="button" class="pub-filter" data-tag="{{.}}" aria-pressed="false"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">{{.}}</span><span class="count"></span></button>
+    {{/data.publications.all_tags}}
+  </div>
+</aside>
+
 <div id="search-area" hidden>
   <p id="search-result-message" class="pub-comments"></p>
   <ul id="search-results" class="pub-list">
     <!-- Filled with search results -->
   </ul>
-</div>
-
-<div class="pub-filters" role="group" aria-label="Filter by research area">
-  <button type="button" class="pub-filter" data-tag="" aria-pressed="true">All</button>
-  {{#data.publications.all_tags}}
-  <button type="button" class="pub-filter" data-tag="{{.}}" aria-pressed="false">{{.}}</button>
-  {{/data.publications.all_tags}}
 </div>
 
 <div id="all-publications">
@@ -99,22 +107,42 @@ content_type: mustache
     const allPublications = document.getElementById('all-publications');
     const unpublished = document.getElementById('unpublished');
     const message = document.getElementById('search-result-message');
+    const facets = document.querySelector('.facets');
+    const facetList = document.getElementById('pub-filters');
+    const facetToggle = document.querySelector('.facets-toggle');
+    const facetCurrent = document.querySelector('.facets-current');
     const filterButtons = Array.from(document.querySelectorAll('.pub-filter'));
     let activeTag = '';
 
-    function matchesTag(element) {
-      return !activeTag || tagsOf(element).indexOf(activeTag) !== -1;
+    function hasTag(element, tag) {
+      return !tag || tagsOf(element).indexOf(tag) !== -1;
     }
 
-    // Number of papers per research area, shown in the filter buttons
-    filterButtons.forEach(function (button) {
-      const tag = button.dataset.tag;
-      const count = entries.filter(function (e) { return !tag || tagsOf(e).indexOf(tag) !== -1; }).length;
-      const badge = document.createElement('span');
-      badge.className = 'count';
-      badge.textContent = count;
-      button.appendChild(badge);
-    });
+    function matchesTag(element) {
+      return hasTag(element, activeTag);
+    }
+
+    // Research areas with the most papers come first; ties keep the order of all_tags
+    filterButtons.slice(1)
+      .map(function (button, i) {
+        return { button: button, i: i, n: entries.filter(function (e) { return hasTag(e, button.dataset.tag); }).length };
+      })
+      .sort(function (a, b) { return b.n - a.n || a.i - b.i; })
+      .forEach(function (x) { facetList.appendChild(x.button); });
+
+    // Number of papers per research area among those matching the search (all papers when the
+    // search is empty). The bar under each area is its count relative to the largest area.
+    function updateCounts(matching) {
+      const counts = filterButtons.map(function (button) {
+        return matching.filter(function (e) { return hasTag(e, button.dataset.tag); }).length;
+      });
+      const largest = Math.max.apply(null, counts.slice(1));
+      filterButtons.forEach(function (button, i) {
+        button.querySelector('.count').textContent = counts[i];
+        button.style.setProperty('--share', largest ? counts[i] / largest : 0);
+        button.classList.toggle('empty', counts[i] === 0);
+      });
+    }
 
     function applyFilter() {
       entries.forEach(function (element) {
@@ -127,6 +155,7 @@ content_type: mustache
       filterButtons.forEach(function (button) {
         button.setAttribute('aria-pressed', button.dataset.tag === activeTag ? 'true' : 'false');
       });
+      facetCurrent.textContent = activeTag || 'All';
     }
 
     function setTag(tag) {
@@ -148,14 +177,15 @@ content_type: mustache
       if (query.length === 0) {
         allPublications.hidden = false;
         searchArea.hidden = true;
+        updateCounts(entries);
         return;
       }
       allPublications.hidden = true;
       searchArea.hidden = false;
 
-      const results = fuse.search(query).filter(function (result) {
-        return matchesTag(result.item.element);
-      });
+      const found = fuse.search(query).map(function (result) { return result.item.element; });
+      updateCounts(found);
+      const results = found.filter(matchesTag);
       const scope = activeTag ? ` in ${activeTag}` : '';
       if (results.length === 0) {
         message.innerText = `No results found for "${query}"${scope}.`;
@@ -165,16 +195,26 @@ content_type: mustache
         message.innerText = `Found ${results.length} results for "${query}"${scope}.`;
       }
 
-      results.forEach(function (result) {
-        const copy = result.item.element.cloneNode(true);
+      results.forEach(function (element) {
+        const copy = element.cloneNode(true);
         copy.hidden = false;
         searchResults.appendChild(copy);
       });
     }
 
+    function setMenuOpen(open) {
+      facets.classList.toggle('open', open);
+      facetToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    facetToggle.addEventListener('click', function () {
+      setMenuOpen(!facets.classList.contains('open'));
+    });
+
     filterButtons.forEach(function (button) {
       button.addEventListener('click', function () {
         setTag(button.dataset.tag);
+        setMenuOpen(false);
       });
     });
 
@@ -186,7 +226,7 @@ content_type: mustache
       }
       searchInput.value = '';
       setTag(tag.dataset.tag);
-      document.querySelector('.pub-filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelector('.publications').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     searchInput.addEventListener('input', runSearch);
@@ -196,6 +236,8 @@ content_type: mustache
         runSearch();
       }
     });
+
+    updateCounts(entries);
 
     // Filter given in the URL, e.g. /publications/?area=AutoML
     const fromUrl = new URL(window.location.href).searchParams.get('area');

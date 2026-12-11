@@ -569,47 +569,133 @@ main {
   color: #c99a06;
 }
 
-/* research-area filter and tags */
+/* research-area filter: a sidebar on the left of the list, one row per area with its
+   number of papers and a bar for that number relative to the largest area */
+main.wide {
+  max-width: 1080px;
+}
+
+.publications {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  column-gap: 2.5rem;
+}
+
+.publications > * {
+  grid-column: 2;
+}
+
+.facets {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.facets-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.35rem 0 0.7rem;
+}
+
+.facets-toggle {
+  display: none;
+}
+
 .pub-filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.75rem 0 0.5rem;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .pub-filter {
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
-  cursor: pointer;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.3rem 0.6rem;
+  width: 100%;
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
 }
 
-.pub-filter:hover {
-  border-color: var(--wing);
-  color: var(--wing);
+/* a checkbox, ticked when the area is selected */
+.facet-box {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 55%, transparent);
+  border-radius: 3px;
 }
 
-.pub-filter[aria-pressed="true"] {
-  background: var(--wing);
-  border-color: var(--wing);
-  color: var(--bg);
+.pub-filter::after {
+  content: "";
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 4px;
+  background:
+    linear-gradient(var(--wing), var(--wing)) left / calc(var(--share, 0) * 100%) 100% no-repeat,
+    color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.pub-filter[data-tag=""] {
+  margin-bottom: 0.3rem;
+}
+
+.pub-filter[data-tag=""]::after {
+  display: none;
 }
 
 .pub-filter .count {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.pub-filter[aria-pressed="true"] .count {
-  color: color-mix(in srgb, var(--bg) 75%, transparent);
+.pub-filter:hover {
+  background: var(--surface);
+}
+
+.pub-filter:hover .facet-box {
+  border-color: var(--wing);
+}
+
+.pub-filter[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--wing);
+  font-weight: 650;
+}
+
+.pub-filter[aria-pressed="true"] .facet-box {
+  border-color: currentColor;
+}
+
+.pub-filter[aria-pressed="true"] .facet-box::after {
+  content: "";
+  position: absolute;
+  left: 3.2px;
+  top: 0.6px;
+  width: 3.5px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(45deg);
+}
+
+/* no papers in this area match the search */
+.pub-filter.empty:not([aria-pressed="true"]) {
+  color: var(--muted);
 }
 
 .pub-tags {
@@ -957,6 +1043,80 @@ main {
 }
 
 /* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  .publications {
+    display: block;
+  }
+
+  .publications .search {
+    display: block;
+  }
+
+  .facets {
+    position: relative;
+    top: 0;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .facets-title {
+    display: none;
+  }
+
+  .facets-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+  }
+
+  .facets-toggle::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: -0.2rem 0.15rem 0 auto;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  .facets.open .facets-toggle::after {
+    margin-top: 0.25rem;
+    transform: rotate(-135deg);
+  }
+
+  .facets-current {
+    color: var(--wing);
+    font-weight: 650;
+  }
+
+  .pub-filters {
+    display: none;
+  }
+
+  /* the open menu floats over the list below it */
+  .facets.open .pub-filters {
+    display: flex;
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.4rem);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.5rem;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  }
+}
 
 @media (max-width: 760px) {
   .artifact {
