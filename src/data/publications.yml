@@ -7,6 +7,13 @@
 published:
   - year: 2026
     articles:
+      - title: "The Silent Failures in Agentic Data Science"
+        authors: Xue Li, Hongqian Xia, Daniel Gomm, Aécio Santos, Cornelius Wolff, Madelon Hulsebos
+        series: ArXiv
+        venue: 2610.14115
+        arxiv_url: https://arxiv.org/abs/2610.14115
+        pdf_url: https://arxiv.org/pdf/2610.14115
+
       - title: "Quantizing Sampling-Based Inner Product Sketches"
         authors: Gabriel M. Silva, Aécio Santos, Majid Daliri, Juliana Freire, Christopher Musco
         series: VecDB'26
