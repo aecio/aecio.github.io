@@ -5,13 +5,11 @@ permalink: /blog/
 ---
 <h1>Blog Posts</h1>
 
-<div class="post-preview-group">
+<ul class="post-list">
     {{#posts}}
-    <div class="post-preview">
-        <a href="{{site.base_url}}{{permalink}}">
-            <h2 class="post-title">{{title}}</h2>
-        </a>
-        <p class="post-meta">Posted by <i>{{author}}</i> on {{publicationDay}}</p>
-    </div>
+    <li>
+        <a href="{{site.base_url}}{{permalink}}">{{title}}</a>
+        <span class="post-meta">{{publicationDay}}</span>
+    </li>
     {{/posts}}
-</div>
+</ul>

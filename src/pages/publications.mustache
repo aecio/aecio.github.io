@@ -8,22 +8,20 @@ content_type: mustache
 <div class="publications">
 
 <h1>Publications</h1>
-<div id="search-box">
-  <input type="text" autofocus id="search-input" placeholder="Search publications..." style="width: 100%; padding: 7px;">
-</div>
+<input type="search" class="search" autofocus id="search-input" placeholder="Search publications…" aria-label="Search publications">
 
-<div id="search-area" style="display: none;">
-  <span id="search-result-message" class="mt-2" style="font-size: 0.8em; color: #888;"></span>
-  <ul id="search-results">
+<div id="search-area" hidden>
+  <p id="search-result-message" class="pub-comments"></p>
+  <ul id="search-results" class="pub-list">
     <!-- Filled with search results -->
   </ul>
 </div>
 
-<div id="all-publications" style="display: block;" class="mt-3">
+<div id="all-publications">
 <div id="published-list">
 {{#data.publications.published}}
-  <h4 class='publication_year'>{{ year }}</h4>
-  <ul>
+  <h2 class="pub-year">{{ year }}</h2>
+  <ul class="pub-list">
   {{#articles}}
 {{> publication}}
   {{/articles}}
@@ -31,10 +29,10 @@ content_type: mustache
 {{/data.publications.published}}
 </div>
 
-<h3>Unpublished Work</h3>
+<h2>Unpublished Work</h2>
 {{#data.publications.unpublished}}
-  <h4 class='publication_year'>{{ year }}</h4>
-  <ul>
+  <h3 class="pub-year">{{ year }}</h3>
+  <ul class="pub-list">
   {{#articles}}
 {{> publication}}
   {{/articles}}
@@ -49,13 +47,18 @@ content_type: mustache
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
+    // Show my name in bold in the author lists
+    document.querySelectorAll('.pub-authors').forEach(function (authors) {
+      authors.innerHTML = authors.innerHTML.replace(/Aécio (S\. (R\. )?)?Santos/, '<strong>$&</strong>');
+    });
+
     function text(element, selector) {
       const child = element.querySelector(selector);
       return child ? child.textContent.trim() : '';
     }
 
     // Collect publication data from the entries rendered in the page
-    const publications = Array.from(document.querySelectorAll('#published-list li.publication'))
+    const publications = Array.from(document.querySelectorAll('#published-list li.pub'))
       .map(function (element) {
         return {
           element: element,
@@ -82,12 +85,12 @@ content_type: mustache
       const query = searchInput.value;
       searchResults.innerHTML = '';
       if (query.length === 0) {
-        allPublications.style.display = 'block';
-        searchArea.style.display = 'none';
+        allPublications.hidden = false;
+        searchArea.hidden = true;
         return;
       }
-      allPublications.style.display = 'none';
-      searchArea.style.display = 'block';
+      allPublications.hidden = true;
+      searchArea.hidden = false;
 
       const results = fuse.search(query);
       if (results.length === 0) {

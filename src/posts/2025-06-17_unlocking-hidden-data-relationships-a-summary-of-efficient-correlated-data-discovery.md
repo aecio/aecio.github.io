@@ -35,7 +35,7 @@ As part of the early work in my PhD, we developed **Auctus** ([auctus.vida-nyu.o
 Developing Auctus highlighted the need for even more advanced techniques, particularly for efficiently finding datasets that are not just joinable, but also _correlated_. This experience directly motivated the subsequent research contributions focused on _Join-Correlation Queries_ and sketching algorithms to support answering such queries _efficiently_.
 
 <div class="mb-5 pb-4 mt-3" style="text-align:center">
- <img src="/static/img/auctus_teaser.png" style="max-width:700px" alt="Screenshot of the Auctus dataset search engine user interface, showing labeled components: A) search box with keyword and filters, B) search results list with snippets (B1) and dataset summary (B2), C) dataset upload button area, and D) dataset collection statistics."/><br>
+ <img src="/static/img/auctus_teaser.png" style="width:700px; max-width:100%" alt="Screenshot of the Auctus dataset search engine user interface, showing labeled components: A) search box with keyword and filters, B) search results list with snippets (B1) and dataset summary (B2), C) dataset upload button area, and D) dataset collection statistics."/><br>
  <small class="small"><strong>Figure 1:</strong> Auctus’ user interface: (A) keyword and filter-based search box; (B) search results; (B1) dataset snippets; (B2) dataset summary; (C) dataset upload; (D) dataset collection statistics.</small>
 </div>
 
