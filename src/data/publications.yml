@@ -7,6 +7,13 @@
 published:
   - year: 2026
     articles:
+      - title: "Quantizing Sampling-Based Inner Product Sketches"
+        authors: Gabriel M. Silva, Aécio Santos, Majid Daliri, Juliana Freire, Christopher Musco
+        series: VecDB'26
+        venue: The 2nd Workshop on Vector Databases
+        comments: Presented at VecDB'26 (co-located with VLDB 2026)
+        pdf_url: https://openreview.net/pdf?id=7FVALJmtXl
+
       - title: "BDI-Kit: An AI-powered toolkit for biomedical data harmonization"
         authors: Roque Lopez, Aécio Santos, Christos Koutras, Juliana Freire
         series: Patterns
