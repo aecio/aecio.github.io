@@ -4,6 +4,7 @@ author: Aécio Santos
 permalink: /
 content_type: markdown
 profile: true
+content_class: about
 ---
 Hey! 👋🏽 I’m Aécio (pronounced as in: *ah-eh-see-oh*).
 

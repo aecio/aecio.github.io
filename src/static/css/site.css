@@ -668,12 +668,37 @@ main {
   padding-top: 0.5rem;
 }
 
-.project h2 {
+.project h2,
+.cv h2,
+.about h2 {
   margin: 0 0 0.6rem;
   font-size: 1.3rem;
 }
 
-.project h2::before {
+/* CV and About sections get the same divider and spacing as project sections */
+.cv h2,
+.about h2 {
+  margin: 0.5rem 0 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.cv h1 + h2 {
+  margin-top: 0;
+  padding-top: 0.5rem;
+  border-top: 0;
+}
+
+/* the profile intro already ends with a divider */
+.about h2:first-of-type {
+  margin-top: 1.75rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.project h2::before,
+.cv h2::before,
+.about h2::before {
   /* short iridescent bar above each project title */
   content: "";
   display: block;
