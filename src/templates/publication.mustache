@@ -1,4 +1,4 @@
-    <li class="pub">
+    <li class="pub" data-tags="{{#tags}}{{.}};{{/tags}}">
       <span class="pub-title">{{{title}}}</span>
       <span class="pub-authors">{{{authors}}}</span>
       {{#venue}}
@@ -17,5 +17,6 @@
         {{#scidirect_url}}<a class="btn" href="{{ scidirect_url }}" target="_blank"><i class="fa-solid fa-book-atlas"></i>ScienceDirect</a>{{/scidirect_url}}
         {{#code_url}}<a class="btn" href="{{ code_url }}" target="_blank"><i class="fa-solid fa-code"></i>Code</a>{{/code_url}}
         {{#slides_url}}<a class="btn" href="{{ slides_url }}" target="_blank"><i class="fa-solid fa-file-powerpoint"></i>Slides</a>{{/slides_url}}
+        <span class="pub-tags">{{#tags}}<button type="button" class="pub-tag" data-tag="{{.}}" title="Show all {{.}} papers">{{.}}</button>{{/tags}}</span>
       </div>
     </li>

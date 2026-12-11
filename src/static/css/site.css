@@ -456,7 +456,8 @@ main {
   padding: 0.9rem 0;
 }
 
-.pub + .pub {
+/* divider between visible entries (entries can be hidden by the research-area filter) */
+.pub:not([hidden]) ~ .pub {
   border-top: 1px dashed var(--line);
 }
 
@@ -540,6 +541,82 @@ main {
 .award {
   color: #c99a06;
 }
+
+/* research-area filter and tags */
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.pub-filter {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pub-filter:hover {
+  border-color: var(--wing);
+  color: var(--wing);
+}
+
+.pub-filter[aria-pressed="true"] {
+  background: var(--wing);
+  border-color: var(--wing);
+  color: var(--bg);
+}
+
+.pub-filter .count {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.pub-filter[aria-pressed="true"] .count {
+  color: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+.pub-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  margin-left: auto;
+  align-self: center;
+}
+
+.pub-tags:empty {
+  display: none;
+}
+
+.pub-tag {
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pub-tag::before {
+  content: "#";
+  color: var(--tail);
+  margin-right: 0.1rem;
+}
+
+.pub-tag:hover {
+  color: var(--wing);
+}
+
 
 /* ---------- CV ---------- */
 

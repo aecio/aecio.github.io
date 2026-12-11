@@ -17,18 +17,28 @@ content_type: mustache
   </ul>
 </div>
 
+<div class="pub-filters" role="group" aria-label="Filter by research area">
+  <button type="button" class="pub-filter" data-tag="" aria-pressed="true">All</button>
+  {{#data.publications.all_tags}}
+  <button type="button" class="pub-filter" data-tag="{{.}}" aria-pressed="false">{{.}}</button>
+  {{/data.publications.all_tags}}
+</div>
+
 <div id="all-publications">
 <div id="published-list">
 {{#data.publications.published}}
+<section class="pub-group">
   <h2 class="pub-year">{{ year }}</h2>
   <ul class="pub-list">
   {{#articles}}
 {{> publication}}
   {{/articles}}
   </ul>
+</section>
 {{/data.publications.published}}
 </div>
 
+<div id="unpublished">
 <h2>Unpublished Work</h2>
 {{#data.publications.unpublished}}
   <h3 class="pub-year">{{ year }}</h3>
@@ -38,12 +48,13 @@ content_type: mustache
   {{/articles}}
   </ul>
 {{/data.publications.unpublished}}
-
 </div>
 
 </div>
 
-<!-- Search over the published entries rendered above, using Fuse.js -->
+</div>
+
+<!-- Search and research-area filter over the published entries rendered above. Search uses Fuse.js. -->
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
@@ -57,29 +68,79 @@ content_type: mustache
       return child ? child.textContent.trim() : '';
     }
 
+    function tagsOf(element) {
+      return (element.dataset.tags || '').split(';').filter(Boolean);
+    }
+
+    const entries = Array.from(document.querySelectorAll('#published-list li.pub'));
+
     // Collect publication data from the entries rendered in the page
-    const publications = Array.from(document.querySelectorAll('#published-list li.pub'))
-      .map(function (element) {
-        return {
-          element: element,
-          title: text(element, '.pub-title'),
-          authors: text(element, '.pub-authors'),
-          series: text(element, '.pub-series'),
-          venue: text(element, '.pub-venue'),
-          comments: text(element, '.pub-comments'),
-        };
-      });
+    const publications = entries.map(function (element) {
+      return {
+        element: element,
+        title: text(element, '.pub-title'),
+        authors: text(element, '.pub-authors'),
+        series: text(element, '.pub-series'),
+        venue: text(element, '.pub-venue'),
+        comments: text(element, '.pub-comments'),
+        tags: tagsOf(element).join(' '),
+      };
+    });
 
     const fuse = new Fuse(publications, {
-      keys: ['title', 'authors', 'series', 'venue', 'comments'],
+      keys: ['title', 'authors', 'series', 'venue', 'comments', 'tags'],
       ignoreLocation: true,
+      threshold: 0.3, // 0 = exact match only, 1 = match anything
     });
 
     const searchInput = document.getElementById('search-input');
     const searchResults = document.getElementById('search-results');
     const searchArea = document.getElementById('search-area');
     const allPublications = document.getElementById('all-publications');
+    const unpublished = document.getElementById('unpublished');
     const message = document.getElementById('search-result-message');
+    const filterButtons = Array.from(document.querySelectorAll('.pub-filter'));
+    let activeTag = '';
+
+    function matchesTag(element) {
+      return !activeTag || tagsOf(element).indexOf(activeTag) !== -1;
+    }
+
+    // Number of papers per research area, shown in the filter buttons
+    filterButtons.forEach(function (button) {
+      const tag = button.dataset.tag;
+      const count = entries.filter(function (e) { return !tag || tagsOf(e).indexOf(tag) !== -1; }).length;
+      const badge = document.createElement('span');
+      badge.className = 'count';
+      badge.textContent = count;
+      button.appendChild(badge);
+    });
+
+    function applyFilter() {
+      entries.forEach(function (element) {
+        element.hidden = !matchesTag(element);
+      });
+      document.querySelectorAll('#published-list .pub-group').forEach(function (group) {
+        group.hidden = !group.querySelector('li.pub:not([hidden])');
+      });
+      unpublished.hidden = !!activeTag;
+      filterButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.tag === activeTag ? 'true' : 'false');
+      });
+    }
+
+    function setTag(tag) {
+      activeTag = tag;
+      const url = new URL(window.location.href);
+      if (tag) {
+        url.searchParams.set('area', tag);
+      } else {
+        url.searchParams.delete('area');
+      }
+      history.replaceState(null, '', url);
+      applyFilter();
+      runSearch();
+    }
 
     function runSearch() {
       const query = searchInput.value;
@@ -92,19 +153,41 @@ content_type: mustache
       allPublications.hidden = true;
       searchArea.hidden = false;
 
-      const results = fuse.search(query);
+      const results = fuse.search(query).filter(function (result) {
+        return matchesTag(result.item.element);
+      });
+      const scope = activeTag ? ` in ${activeTag}` : '';
       if (results.length === 0) {
-        message.innerText = `No results found for "${query}".`;
+        message.innerText = `No results found for "${query}"${scope}.`;
       } else if (results.length === 1) {
-        message.innerText = `Found ${results.length} result for "${query}".`;
+        message.innerText = `Found ${results.length} result for "${query}"${scope}.`;
       } else {
-        message.innerText = `Found ${results.length} results for "${query}".`;
+        message.innerText = `Found ${results.length} results for "${query}"${scope}.`;
       }
 
       results.forEach(function (result) {
-        searchResults.appendChild(result.item.element.cloneNode(true));
+        const copy = result.item.element.cloneNode(true);
+        copy.hidden = false;
+        searchResults.appendChild(copy);
       });
     }
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        setTag(button.dataset.tag);
+      });
+    });
+
+    // Clicking a paper's tag shows all papers in that area
+    document.addEventListener('click', function (evt) {
+      const tag = evt.target.closest('.pub-tag');
+      if (!tag) {
+        return;
+      }
+      searchInput.value = '';
+      setTag(tag.dataset.tag);
+      document.querySelector('.pub-filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     searchInput.addEventListener('input', runSearch);
     searchInput.addEventListener('keydown', function(evt) {
@@ -113,5 +196,11 @@ content_type: mustache
         runSearch();
       }
     });
+
+    // Filter given in the URL, e.g. /publications/?area=AutoML
+    const fromUrl = new URL(window.location.href).searchParams.get('area');
+    if (fromUrl && filterButtons.some(function (b) { return b.dataset.tag === fromUrl; })) {
+      setTag(fromUrl);
+    }
   });
 </script>

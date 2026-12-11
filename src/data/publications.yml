@@ -4,11 +4,24 @@
 #   title, authors, series (short venue name, shown as a badge), venue, comments (HTML allowed),
 #   and links: arxiv_url, pdf_url, acmdl_url, ieee_url, siam_url, springer_url, scidirect_url,
 #   code_url, slides_url.
+# Published papers also have `tags`: research areas from `all_tags` below, which lists them in the
+# order shown in the filter on the publications page.
+
+all_tags:
+  - "LLMs & Agents"
+  - "Data Discovery"
+  - "Data Integration"
+  - "Sketching & Algorithms"
+  - "AutoML"
+  - "Human-in-the-Loop"
+  - "Web Crawling & Search"
+
 published:
   - year: 2026
     articles:
       - title: "The Silent Failures in Agentic Data Science"
         authors: Xue Li, Hongqian Xia, Daniel Gomm, Aécio Santos, Cornelius Wolff, Madelon Hulsebos
+        tags: ["LLMs & Agents"]
         series: ArXiv
         venue: 2610.14115
         arxiv_url: https://arxiv.org/abs/2610.14115
@@ -16,6 +29,7 @@ published:
 
       - title: "Quantizing Sampling-Based Inner Product Sketches"
         authors: Gabriel M. Silva, Aécio Santos, Majid Daliri, Juliana Freire, Christopher Musco
+        tags: ["Sketching & Algorithms"]
         series: VecDB'26
         venue: The 2nd Workshop on Vector Databases
         comments: Presented at VecDB'26 (co-located with VLDB 2026)
@@ -23,6 +37,7 @@ published:
 
       - title: "BDI-Kit: An AI-powered toolkit for biomedical data harmonization"
         authors: Roque Lopez, Aécio Santos, Christos Koutras, Juliana Freire
+        tags: ["Data Integration", "LLMs & Agents"]
         series: Patterns
         venue: "Cell Patterns Journal, Vol. 7, 101470, DOI:10.1016/j.patter.2025.101470"
         scidirect_url: https://doi.org/10.1016/j.patter.2025.101470
@@ -30,6 +45,7 @@ published:
 
       - title: "AutoDDG: Automated Dataset Description Generation using Large Language Models"
         authors: Haoxiang Zhang, Yurong Liu, Wei-Lun (Allen) Hung, Aécio Santos, Juliana Freire
+        tags: ["Data Discovery", "LLMs & Agents"]
         series: SIGMOD'26
         venue: Proceedings of the 2026 International Conference on Management of Data
         arxiv_url: https://arxiv.org/abs/2502.01050
@@ -37,6 +53,7 @@ published:
 
       - title: "HILTS: Human-LLM Collaboration for Effective Data Labeling"
         authors: Juliana Barbosa, Eduarda Ramos, Grace Fan, Aécio Santos, Juliana Freire
+        tags: ["Human-in-the-Loop", "LLMs & Agents"]
         series: InfoSys
         venue: Information Systems, Volume 138, 102660, DOI:10.1016/j.is.2025.102660
         scidirect_url: https://doi.org/10.1016/j.is.2025.102660
@@ -46,6 +63,7 @@ published:
     articles:
       - title: "Magneto: Combining Small and Large Language Models for Schema Matching"
         authors: Yurong Liu, Eduardo Pena, Aécio Santos, Eden Wu, Juliana Freire
+        tags: ["Data Integration", "LLMs & Agents"]
         series: PVLDB'25
         venue: Proceedings of the VLDB Endowment, Vol. 18, No. 8.
         arxiv_url: https://arxiv.org/abs/2412.08194
@@ -53,12 +71,14 @@ published:
 
       - title: "Data Gatherer: LLM-Powered Dataset Reference Extraction from Scientific Literature"
         authors: Pietro Marini, Aécio Santos, Nicole Contaxis, Juliana Freire
+        tags: ["Data Discovery", "LLMs & Agents"]
         series: SDP'25
         venue: Proceedings of the Fifth Workshop on Scholarly Document Processing (SDP 2025)
         pdf_url: https://aclanthology.org/2025.sdp-1.10.pdf
 
       - title: "Interactive Data Harmonization with LLM Agents: Opportunities and Challenges"
         authors: Aécio Santos, Eduardo H. M. Pena, Roque Lopez, Juliana Freire
+        tags: ["Data Integration", "LLMs & Agents", "Human-in-the-Loop"]
         series: NOVAS'25
         venue: Novel Optimizations for Visionary AI Systems Workshop
         comments: Presented at NOVAS'25 (co-located with SIGMOD/PODS 2025)
@@ -67,6 +87,7 @@ published:
 
       - title: "Gene Set Function Discovery with LLM-Based Agents and Knowledge Retrieval"
         authors: Daniela Pinto Veizaga, Aécio Santos, Juliana Freire, Wenke Liu, Sarah Keegan, David Fenyö
+        tags: ["LLMs & Agents"]
         venue: ICLR 2025 Workshop on Machine Learning for Genomics Explorations
         series: MLGenX'25
         comments: Presented at MLGenX'25 (co-located with ICLR 2025)
@@ -74,6 +95,7 @@ published:
 
       - title: "Large Language Models for Data Discovery and Integration: Challenges and Opportunities"
         authors: Juliana Freire, Grace Fan, Benjamin Feuer, Christos Koutras, Yurong Liu, Eduardo Pena, Aécio Santos, Claudio Silva, Eden Wu
+        tags: ["Data Discovery", "Data Integration", "LLMs & Agents"]
         series: DEB
         venue: Bulletin of the Technical Committee on Data Engineering, IEEE Computer Society
         pdf_url: http://sites.computer.org/debull/A25mar/p3.pdf
@@ -82,12 +104,14 @@ published:
     articles:
       - title: Enhancing Biomedical Schema Matching with LLM-based Training Data Generation
         authors: Yurong Liu, Aécio Santos, Eduardo H. M. Pena, Roque Lopez, Eden Wu, Juliana Freire
+        tags: ["Data Integration", "LLMs & Agents"]
         series: TRL'24
         venue: NeurIPS 2024 Third Table Representation Learning Workshop
         pdf_url: https://openreview.net/pdf?id=RMZVUP7NgL
 
       - title: Sampling Methods for Inner Product Sketching
         authors: Majid Daliri, Juliana Freire, Christopher Musco, Aécio Santos, Haoxiang Zhang
+        tags: ["Sketching & Algorithms"]
         series: PVLDB'24
         venue: Proceedings of the VLDB Endowment, Vol. 17, No. 9.
         arxiv_url: https://arxiv.org/abs/2309.16157
@@ -95,6 +119,7 @@ published:
 
       - title: Efficiently Estimating Mutual Information Between Attributes Across Tables
         authors: Aécio Santos, Flip Korn, Juliana Freire
+        tags: ["Sketching & Algorithms", "Data Discovery"]
         series: ICDE'24
         venue: 2024 IEEE 40th International Conference on Data Engineering (ICDE)
         arxiv_url: https://arxiv.org/abs/2403.15553
@@ -103,6 +128,7 @@ published:
 
       - title: Simple Analysis of Priority Sampling
         authors: Majid Daliri, Juliana Freire, Christopher Musco, Aécio Santos, Haoxiang Zhang
+        tags: ["Sketching & Algorithms"]
         series: SOSA'24
         venue: 2024 Symposium on Simplicity in Algorithms
         arxiv_url: https://arxiv.org/abs/2308.05907
@@ -113,12 +139,14 @@ published:
     articles:
       - title: "AlphaD3M: An AutoML Library for Multiple ML Tasks"
         authors: Roque Lopez, Raoni Lourenco, Remi Rampin, Sonia Castelo, Aécio Santos, Jorge Ono, Claudio Silva, Juliana Freire
+        tags: ["AutoML"]
         series: AutoML'23
         venue: AutoML Conference 2023 (ABCD Track)
         pdf_url: https://openreview.net/pdf?id=71eJdMzCCIi
 
       - title: Weighted Minwise Hashing Beats Linear Sketching for Inner Product Estimation
         authors: Aline Bessa, Majid Daliri, Juliana Freire, Cameron Musco, Christopher Musco, Aécio Santos, Haoxiang Zhang
+        tags: ["Sketching & Algorithms"]
         series: PODS'23
         venue: Proceedings of the 42nd ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems
         acmdl_url: https://dl.acm.org/doi/10.1145/3584372.3588679
@@ -127,6 +155,7 @@ published:
 
       - title: Using Pipeline Performance Prediction to Accelerate AutoML Systems
         authors: Haoxiang Zhang, Roque López, Aécio Santos, Jorge Piazentin Ono, Aline Bessa, and Juliana Freire
+        tags: ["AutoML"]
         series: DEEM'23
         venue: Proceedings of the Seventh Workshop on Data Management for End-to-End Machine Learning
         acmdl_url: https://dl.acm.org/doi/10.1145/3595360.3595856
@@ -137,6 +166,7 @@ published:
     articles:
       - title: "NYUCIN at the NTCIR-16 Dataset Search 2 Task"
         authors: Levy Silva, Luciano Barbosa, Sonia Castelo, Haoxiang Zhang, Aécio Santos, Juliana Freire
+        tags: ["Data Discovery"]
         series: NTCIR 16
         venue: Proceedings of the 16th NTCIR Conference on Evaluation of Information Access Technologies
         pdf_url: https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings16/pdf/ntcir/06-NTCIR16-DATA-SilvaL.pdf
@@ -144,6 +174,7 @@ published:
 
       - title: A Sketch-based Index for Correlated Dataset Search
         authors: Aécio Santos, Aline Bessa, Christopher Musco, Juliana Freire
+        tags: ["Data Discovery", "Sketching & Algorithms"]
         series: ICDE'22
         venue: Proceedings of the 2022 IEEE 38th International Conference on Data Engineering (ICDE)
         pdf_url: "/static/pdfs/icde2022-qcr-index.pdf"
@@ -153,6 +184,7 @@ published:
     articles:
       - title: "DSDD: Domain-Specific Dataset Discovery on the Web"
         authors: Haoxiang Zhang, Aécio Santos, Juliana Freire
+        tags: ["Data Discovery", "Web Crawling & Search"]
         series: CIKM'21
         venue: Proceedings of the 30th ACM International Conference on Information & Knowledge Management
         pdf_url: "/static/pdfs/dsdd-cikm2021.pdf"
@@ -160,6 +192,7 @@ published:
 
       - title: "Auctus: A Dataset Search Engine for Data Discovery and Augmentation"
         authors: Sonia Castelo, Rémi Rampin, Aécio Santos, Aline Bessa, Fernando Chirigati, Juliana Freire
+        tags: ["Data Discovery"]
         series: PVLDB'21
         venue: "Proceedings of the VLDB Endowment, Vol. 14, No. 12"
         pdf_url: http://vldb.org/pvldb/vol14/p2791-castelo.pdf
@@ -168,6 +201,7 @@ published:
 
       - title: Correlation Sketches for Approximate Join-Correlation Queries
         authors: Aécio Santos, Aline Bessa, Fernando Chirigati, Christopher Musco, Juliana Freire
+        tags: ["Sketching & Algorithms", "Data Discovery"]
         series: SIGMOD'21
         venue: Proceedings of the 2021 International Conference on Management of Data
         arxiv_url: https://arxiv.org/abs/2104.03353
@@ -176,6 +210,7 @@ published:
 
       - title: An Ecosystem of Tools for Modeling Political Violence
         authors: Aline Bessa, Sonia Castelo, Rémi Rampin, Aécio Santos, Mike Shoemate, Vito D'Orazio, Juliana Freire
+        tags: ["Data Discovery", "AutoML"]
         series: SIGMOD'21
         venue: Proceedings of the 2021 International Conference on Management of Data
         acmdl_url: https://dl.acm.org/doi/10.1145/3448016.3457235?cid=99658620176
@@ -185,6 +220,7 @@ published:
     articles:
       - title: Towards Evaluating Exploratory Model Building Process with AutoML Systems
         authors: Sunsoo (Ray) Hong, Sonia Castelo, Vito D’Orazio, Christopher Benthune, Aécio Santos, Scott Langevin, David Jonker, Enrico Bertini, and Juliana Freire
+        tags: ["AutoML", "Human-in-the-Loop"]
         series: ArXiv
         venue: 2009.00449
         arxiv_url: https://arxiv.org/abs/2009.00449
@@ -194,6 +230,7 @@ published:
     articles:
       - title: "Visus: An Interactive System for Automatic Machine Learning Model Building and Curation"
         authors: Aécio Santos, Sonia Castelo, Cristian Felix, Jorge H. P. Ono, Bowen Yu, Ray Hong, Cláudio Silva, Enrico Bertini, and Juliana Freire
+        tags: ["AutoML", "Human-in-the-Loop"]
         series: HILDA'19
         venue: Proceedings of the Workshop on Human-In-the-Loop Data Analytics
         comments: Presented at <a href="https://hilda.io/2019/">HILDA 2019</a> (co-located with SIGMOD'2019), in Amsterdam.
@@ -202,6 +239,7 @@ published:
 
       - title: A Topic-Agnostic Approach for Identifying Fake News Pages
         authors: Sonia Castelo, Thais Almeida, Anas Elghafari, Aécio Santos, Kien Pham, Eduardo Nakamura, and Juliana Freire
+        tags: ["Web Crawling & Search"]
         series: WWW'19 Companion
         venue: The 2019 Web Conference Companion
         acmdl_url: https://dl.acm.org/doi/10.1145/3308560.3316739?cid=99658620176
@@ -210,6 +248,7 @@ published:
 
       - title: Bootstrapping Domain-Specific Content Discovery on the Web
         authors: Kien Pham, Aécio Santos, Juliana Freire
+        tags: ["Web Crawling & Search"]
         series: WWW'19
         venue: Proceedings of The Web Conference 2019
         arxiv_url: https://arxiv.org/abs/1902.09667v1
@@ -219,6 +258,7 @@ published:
     articles:
       - title: Learning to Discover Domain-Specific Web Content
         authors: Kien Pham, Aécio Santos, Juliana Freire
+        tags: ["Web Crawling & Search"]
         series: WSDM'18
         venue: Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining
         pdf_url: /static/pdfs/wsdmf617-phamA.pdf
@@ -229,6 +269,7 @@ published:
     articles:
       - title: Understanding Website Behavior based on User Agent
         authors: Kien Pham, Aécio Santos, Juliana Freire
+        tags: ["Web Crawling & Search"]
         series: SIGIR'16
         venue: Proceedings of the 39th International ACM SIGIR conference on Research and Development in Information Retrieval
         pdf_url: "/static/pdfs/pham@sigir2016.pdf"
@@ -237,6 +278,7 @@ published:
 
       - title: A First Study on Temporal Dynamics of Topics on the Web
         authors: Aécio Santos, Bruno Pasini, Juliana Freire
+        tags: ["Web Crawling & Search"]
         series: TempWeb'16
         venue: Proceedings of the 25th International Conference Companion on World Wide Web
         acmdl_url: https://dl.acm.org/authorize?N658119
@@ -245,6 +287,7 @@ published:
 
       - title: Interactive Exploration for Domain Discovery on the Web
         authors: Yamuna Krishnamurthy, Kien Pham, Aécio Santos, and Juliana Freire
+        tags: ["Web Crawling & Search", "Human-in-the-Loop"]
         series: IDEA'16
         venue: KDD 2016 Workshop on Interactive Data Exploration and Analytics
         pdf_url: "/static/pdfs/idea2016-ddt.pdf"
@@ -254,6 +297,7 @@ published:
     articles:
       - title: A Genetic Programming Framework to Schedule Webpage Updates
         authors: Aécio S. R. Santos, Cristiano R. Carvalho, Jussara M. Almeida, Edleno S. Moura, Altigran S. Silva, Nivio Ziviani
+        tags: ["Web Crawling & Search"]
         series: IRJ
         venue: "Information Retrieval: Volume 18 Issue 1"
         code_url: https://github.com/aecio/gp4c
@@ -264,6 +308,7 @@ published:
     articles:
       - title: Learning to Schedule Webpage Updates Using Genetic Programming
         authors: Aécio S. Santos, Nivio Ziviani, Jussara Almeida, Cristiano R. Carvalho, Edleno Silva Moura, Altigran Soares Silva
+        tags: ["Web Crawling & Search"]
         series: SPIRE 2013
         venue: Proceedings of the 20th International Symposium on String Processing and Information Retrieval
         code_url: https://github.com/aecio/gp4c
