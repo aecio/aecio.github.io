@@ -19,7 +19,8 @@
   --on-ink: #f3f5f7;
   --on-ink-muted: #a9b1bb;
 
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Raleway", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --radius: 10px;
   --content: 760px;
   --wide: 1080px;
@@ -71,7 +72,8 @@ body {
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.65;
-  font-feature-settings: "cv11", "ss01";
+  /* Raleway defaults to old-style figures; use lining ones for dates */
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -252,6 +254,7 @@ li {
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .site-nav a {
@@ -698,8 +701,9 @@ main {
 
 .project h2::before,
 .cv h2::before,
-.about h2::before {
-  /* short iridescent bar above each project title */
+.about h2::before,
+.post-list::before {
+  /* short iridescent bar above section headings */
   content: "";
   display: block;
   width: 2.25rem;
@@ -749,6 +753,12 @@ main {
   border-top: 1px solid var(--line);
 }
 
+.post-list::before {
+  /* the same colored bar as the section headings, under the page title */
+  margin-top: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
 .post-list li:first-child {
   border-top: 0;
 }
@@ -766,6 +776,24 @@ main {
 
 .blog-post h1 {
   margin-top: 0.5rem;
+}
+
+/* post body text in a serif; headings and metadata stay in Raleway */
+.blog-post p,
+.blog-post li,
+.blog-post blockquote {
+  font-family: var(--serif);
+}
+
+/* the date line right after the post title, styled like the blog list dates */
+.blog-post h1 + p {
+  font-family: var(--font);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.blog-post h1 + p em {
+  font-style: normal;
 }
 
 .blog-post img {
