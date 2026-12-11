@@ -8,6 +8,7 @@ modified_time:  2015-06-09T02:03:58+00:00
 content_type: markdown
 extra:
   content_class: "blog-post"
+  thumbnail: "/static/img/thumbs/elasticsearch.png"
 ---
 # Análise de dados usando Elasticsearch Aggregations
 *June 8, 2015*

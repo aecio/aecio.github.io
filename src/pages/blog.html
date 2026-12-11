@@ -8,8 +8,14 @@ permalink: /blog/
 <ul class="post-list">
     {{#posts}}
     <li>
-        <a href="{{site.base_url}}{{permalink}}">{{title}}</a>
-        <span class="post-meta">{{publicationDay}}</span>
+        <a class="post-thumb" href="{{site.base_url}}{{permalink}}" tabindex="-1" aria-hidden="true">
+            {{#extra.thumbnail}}<img src="{{site.base_url}}{{.}}" alt="" width="160" height="100" loading="lazy">{{/extra.thumbnail}}
+            {{^extra.thumbnail}}<i class="{{#extra.thumbnail_icon}}{{.}}{{/extra.thumbnail_icon}}{{^extra.thumbnail_icon}}fa-solid fa-pen-nib{{/extra.thumbnail_icon}}"></i>{{/extra.thumbnail}}
+        </a>
+        <div>
+            <a class="post-title" href="{{site.base_url}}{{permalink}}">{{title}}</a>
+            <span class="post-meta">{{publicationDay}}</span>
+        </div>
     </li>
     {{/posts}}
 </ul>

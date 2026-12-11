@@ -7,6 +7,7 @@ modified_time:  2025-06-17T12:23:00+00:00
 content_type: markdown
 extra:
   content_class: "blog-post"
+  thumbnail: "/static/img/thumbs/auctus.jpg"
 ---
 
 # Unlocking Hidden Data Relationships: A Deep Dive into Efficient Correlated Data Discovery

@@ -8,6 +8,7 @@ modified_time: 2016-05-14T20:55:49+00:00
 content_type: markdown
 extra:
   content_class: "blog-post"
+  thumbnail: "/static/img/thumbs/beamer-theme.png"
 ---
 
 # A simple & clean Latex Beamer theme
