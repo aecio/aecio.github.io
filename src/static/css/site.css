@@ -790,9 +790,12 @@ main.wide {
   margin: 0.15rem 0.35rem 0.15rem 0;
 }
 
-.gold-icon,
 .award {
   color: #c99a06;
+}
+
+.gold-icon {
+  color: #c99a06 !important;
 }
 
 /* ---------- Research projects ---------- */
