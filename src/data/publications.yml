@@ -30,7 +30,7 @@ published:
       - title: "Data Gatherer Revisited: Scalable Dataset Reference Extraction from Biomedical Literature"
         authors: Pietro Marini, Mike A. Nalls, Mette Peters, Nicole Contaxis, Aécio Santos, Juliana Freire
         tags: ["Data Discovery", "LLMs & Agents"]
-        series: BioDMS'26
+        series: VLDB BioDMS'26
         venue: Workshop on Biomedical Data Management Systems
         comments: Presented at BioDMS'26 (co-located with VLDB 2026)
         pdf_url: https://www.vldb.org/2026/Workshops/VLDB-Workshops-2026/BioDMS/BioDMS26_13.pdf
@@ -39,7 +39,7 @@ published:
       - title: "Quantizing Sampling-Based Inner Product Sketches"
         authors: Gabriel M. Silva, Aécio Santos, Majid Daliri, Juliana Freire, Christopher Musco
         tags: ["Sketching & Algorithms"]
-        series: VecDB'26
+        series: VLDB VecDB'26
         venue: The 2nd Workshop on Vector Databases
         comments: Presented at VecDB'26 (co-located with VLDB 2026)
         pdf_url: https://openreview.net/pdf?id=7FVALJmtXl
@@ -73,7 +73,7 @@ published:
       - title: "Magneto: Combining Small and Large Language Models for Schema Matching"
         authors: Yurong Liu, Eduardo Pena, Aécio Santos, Eden Wu, Juliana Freire
         tags: ["Data Integration", "LLMs & Agents"]
-        series: PVLDB'25
+        series: VLDB'25
         venue: Proceedings of the VLDB Endowment, Vol. 18, No. 8.
         arxiv_url: https://arxiv.org/abs/2412.08194
         pdf_url: https://www.vldb.org/pvldb/vol18/p2681-freire.pdf
@@ -81,14 +81,14 @@ published:
       - title: "Data Gatherer: LLM-Powered Dataset Reference Extraction from Scientific Literature"
         authors: Pietro Marini, Aécio Santos, Nicole Contaxis, Juliana Freire
         tags: ["Data Discovery", "LLMs & Agents"]
-        series: SDP'25
+        series: ACL SDP'25
         venue: Proceedings of the Fifth Workshop on Scholarly Document Processing (SDP 2025)
         pdf_url: https://aclanthology.org/2025.sdp-1.10.pdf
 
       - title: "Interactive Data Harmonization with LLM Agents: Opportunities and Challenges"
         authors: Aécio Santos, Eduardo H. M. Pena, Roque Lopez, Juliana Freire
         tags: ["Data Integration", "LLMs & Agents", "Interactive Systems"]
-        series: NOVAS'25
+        series: SIGMOD NOVAS'25
         venue: Novel Optimizations for Visionary AI Systems Workshop
         comments: Presented at NOVAS'25 (co-located with SIGMOD/PODS 2025)
         arxiv_url: https://arxiv.org/abs/2502.07132
@@ -98,7 +98,7 @@ published:
         authors: Daniela Pinto Veizaga, Aécio Santos, Juliana Freire, Wenke Liu, Sarah Keegan, David Fenyö
         tags: ["LLMs & Agents"]
         venue: ICLR 2025 Workshop on Machine Learning for Genomics Explorations
-        series: MLGenX'25
+        series: ICLR MLGenX'25
         comments: Presented at MLGenX'25 (co-located with ICLR 2025)
         pdf_url: https://openreview.net/pdf?id=mpvp5KP8fR
 
@@ -114,14 +114,14 @@ published:
       - title: Enhancing Biomedical Schema Matching with LLM-based Training Data Generation
         authors: Yurong Liu, Aécio Santos, Eduardo H. M. Pena, Roque Lopez, Eden Wu, Juliana Freire
         tags: ["Data Integration", "LLMs & Agents"]
-        series: TRL'24
+        series: NeurIPS TRL'24
         venue: NeurIPS 2024 Third Table Representation Learning Workshop
         pdf_url: https://openreview.net/pdf?id=RMZVUP7NgL
 
       - title: Sampling Methods for Inner Product Sketching
         authors: Majid Daliri, Juliana Freire, Christopher Musco, Aécio Santos, Haoxiang Zhang
         tags: ["Sketching & Algorithms"]
-        series: PVLDB'24
+        series: VLDB'24
         venue: Proceedings of the VLDB Endowment, Vol. 17, No. 9.
         arxiv_url: https://arxiv.org/abs/2309.16157
         pdf_url: https://www.vldb.org/pvldb/vol17/p2185-musco.pdf
@@ -165,7 +165,7 @@ published:
       - title: Using Pipeline Performance Prediction to Accelerate AutoML Systems
         authors: Haoxiang Zhang, Roque López, Aécio Santos, Jorge Piazentin Ono, Aline Bessa, and Juliana Freire
         tags: ["AutoML"]
-        series: DEEM'23
+        series: SIGMOD DEEM'23
         venue: Proceedings of the Seventh Workshop on Data Management for End-to-End Machine Learning
         acmdl_url: https://dl.acm.org/doi/10.1145/3595360.3595856
         pdf_url: "/static/pdfs/deem2023-ml4ml.pdf"
@@ -176,7 +176,7 @@ published:
       - title: "NYUCIN at the NTCIR-16 Dataset Search 2 Task"
         authors: Levy Silva, Luciano Barbosa, Sonia Castelo, Haoxiang Zhang, Aécio Santos, Juliana Freire
         tags: ["Data Discovery"]
-        series: NTCIR 16
+        series: NTCIR'16
         venue: Proceedings of the 16th NTCIR Conference on Evaluation of Information Access Technologies
         pdf_url: https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings16/pdf/ntcir/06-NTCIR16-DATA-SilvaL.pdf
         comments: <i class="fa fa-award gold-icon"></i> Our solution for the 2022 NTCIR Data Search 2 competition ranked 1st place among all submitted runs.
@@ -202,7 +202,7 @@ published:
       - title: "Auctus: A Dataset Search Engine for Data Discovery and Augmentation"
         authors: Sonia Castelo, Rémi Rampin, Aécio Santos, Aline Bessa, Fernando Chirigati, Juliana Freire
         tags: ["Data Discovery"]
-        series: PVLDB'21
+        series: VLDB'21
         venue: "Proceedings of the VLDB Endowment, Vol. 14, No. 12"
         pdf_url: http://vldb.org/pvldb/vol14/p2791-castelo.pdf
         arxiv_url: https://arxiv.org/abs/2102.05716
@@ -240,7 +240,7 @@ published:
       - title: "Visus: An Interactive System for Automatic Machine Learning Model Building and Curation"
         authors: Aécio Santos, Sonia Castelo, Cristian Felix, Jorge H. P. Ono, Bowen Yu, Ray Hong, Cláudio Silva, Enrico Bertini, and Juliana Freire
         tags: ["AutoML", "Interactive Systems"]
-        series: HILDA'19
+        series: SIGMOD HILDA'19
         venue: Proceedings of the Workshop on Human-In-the-Loop Data Analytics
         comments: Presented at <a href="https://hilda.io/2019/">HILDA 2019</a> (co-located with SIGMOD'2019), in Amsterdam.
         acmdl_url: https://dl.acm.org/doi/10.1145/3328519.3329134?cid=99658620176
@@ -249,7 +249,7 @@ published:
       - title: A Topic-Agnostic Approach for Identifying Fake News Pages
         authors: Sonia Castelo, Thais Almeida, Anas Elghafari, Aécio Santos, Kien Pham, Eduardo Nakamura, and Juliana Freire
         tags: ["Web Crawling & Search"]
-        series: WWW'19 Companion
+        series: WWW Misinfo'19
         venue: The 2019 Web Conference Companion
         acmdl_url: https://dl.acm.org/doi/10.1145/3308560.3316739?cid=99658620176
         arxiv_url: https://arxiv.org/abs/1905.00957
@@ -288,7 +288,7 @@ published:
       - title: A First Study on Temporal Dynamics of Topics on the Web
         authors: Aécio Santos, Bruno Pasini, Juliana Freire
         tags: ["Web Crawling & Search"]
-        series: TempWeb'16
+        series: WWW TempWeb'16
         venue: Proceedings of the 25th International Conference Companion on World Wide Web
         acmdl_url: https://dl.acm.org/authorize?N658119
         pdf_url: http://gdac.uqam.ca/WWW2016-Proceedings/companion/p849.pdf
@@ -297,7 +297,7 @@ published:
       - title: Interactive Exploration for Domain Discovery on the Web
         authors: Yamuna Krishnamurthy, Kien Pham, Aécio Santos, and Juliana Freire
         tags: ["Web Crawling & Search", "Interactive Systems"]
-        series: IDEA'16
+        series: KDD IDEA'16
         venue: KDD 2016 Workshop on Interactive Data Exploration and Analytics
         pdf_url: "/static/pdfs/idea2016-ddt.pdf"
         code_url: https://github.com/VIDA-NYU/domain_discovery_tool

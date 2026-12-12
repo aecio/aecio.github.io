@@ -591,6 +591,9 @@ main.wide {
   align-self: start;
   position: sticky;
   top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .facets-title {
@@ -600,6 +603,10 @@ main.wide {
   text-transform: uppercase;
   color: var(--muted);
   margin: 0.35rem 0 0.7rem;
+}
+
+.pub-filters + .facets-title {
+  margin-top: 1.6rem;
 }
 
 .facets-toggle {
@@ -649,11 +656,11 @@ main.wide {
     color-mix(in srgb, var(--line) 70%, transparent);
 }
 
-.pub-filter[data-tag=""] {
+.pub-filter[data-value=""] {
   margin-bottom: 0.3rem;
 }
 
-.pub-filter[data-tag=""]::after {
+.pub-filter[data-value=""]::after {
   display: none;
 }
 
@@ -693,9 +700,28 @@ main.wide {
   transform: rotate(45deg);
 }
 
-/* no papers in this area match the search */
+/* no papers with this value match the search and the other filters */
 .pub-filter.empty:not([aria-pressed="true"]) {
   color: var(--muted);
+}
+
+/* venues with a single paper, shown by "Show more" (or when selected) */
+.pub-filters:not(.expanded) .pub-filter.folded:not([aria-pressed="true"]) {
+  display: none;
+}
+
+.facets-more {
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--wing);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.facets-more:hover {
+  text-decoration: underline;
 }
 
 .pub-tags {
@@ -1116,11 +1142,13 @@ main.wide {
   .facets {
     position: relative;
     top: 0;
+    max-height: none;
+    overflow: visible;
     margin: 0.75rem 0 1.25rem;
   }
 
   .facets-title {
-    display: none;
+    margin: 0.5rem 0.6rem 0.4rem;
   }
 
   .facets-toggle {
@@ -1158,13 +1186,15 @@ main.wide {
     font-weight: 650;
   }
 
-  .pub-filters {
+  .facet-groups {
     display: none;
   }
 
   /* the open menu floats over the list below it */
-  .facets.open .pub-filters {
-    display: flex;
+  .facets.open .facet-groups {
+    display: block;
+    max-height: 70vh;
+    overflow-y: auto;
     position: absolute;
     z-index: 5;
     left: 0;

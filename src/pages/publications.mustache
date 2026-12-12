@@ -12,16 +12,24 @@ content_class: wide
 <input type="search" class="search" autofocus id="search-input" placeholder="Search publications…" aria-label="Search publications">
 
 <aside class="facets">
-  <!-- on phones the list is folded into this menu button -->
-  <button type="button" class="facets-toggle" aria-expanded="false" aria-controls="pub-filters">
-    Research area: <span class="facets-current">All</span>
+  <!-- on phones the filters are folded into this menu button -->
+  <button type="button" class="facets-toggle" aria-expanded="false" aria-controls="facet-groups">
+    Filter: <span class="facets-current">All</span>
   </button>
-  <p class="facets-title" id="facets-title">Research area</p>
-  <div class="pub-filters" id="pub-filters" role="group" aria-labelledby="facets-title">
-    <button type="button" class="pub-filter" data-tag="" aria-pressed="true"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">All</span><span class="count"></span></button>
-    {{#data.publications.all_tags}}
-    <button type="button" class="pub-filter" data-tag="{{.}}" aria-pressed="false"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">{{.}}</span><span class="count"></span></button>
-    {{/data.publications.all_tags}}
+  <div class="facet-groups" id="facet-groups">
+    <p class="facets-title" id="area-title">Research area</p>
+    <div class="pub-filters" data-param="area" role="group" aria-labelledby="area-title">
+      <button type="button" class="pub-filter" data-value="" aria-pressed="true"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">All</span><span class="count"></span></button>
+      {{#data.publications.all_tags}}
+      <button type="button" class="pub-filter" data-value="{{.}}" aria-pressed="false"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">{{.}}</span><span class="count"></span></button>
+      {{/data.publications.all_tags}}
+    </div>
+    <p class="facets-title" id="venue-title">Venue</p>
+    <div class="pub-filters" data-param="venue" role="group" aria-labelledby="venue-title">
+      <button type="button" class="pub-filter" data-value="" aria-pressed="true"><span class="facet-box" aria-hidden="true"></span><span class="facet-name">All</span><span class="count"></span></button>
+      <!-- one button per venue, added by the script below -->
+    </div>
+    <button type="button" class="facets-more" aria-expanded="false" hidden></button>
   </div>
 </aside>
 
@@ -62,7 +70,7 @@ content_class: wide
 
 </div>
 
-<!-- Search and research-area filter over the published entries rendered above. Search uses Fuse.js. -->
+<!-- Search and filters (research area and venue) over the published entries rendered above. Search uses Fuse.js. -->
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
@@ -80,7 +88,17 @@ content_class: wide
       return (element.dataset.tags || '').split(';').filter(Boolean);
     }
 
+    // The venue is the first word of the series badge without its year: SIGMOD'21 -> SIGMOD,
+    // SPIRE 2013 -> SPIRE. Workshops are written as "<conference> <workshop>'YY" so that they are
+    // grouped with their conference: VLDB BioDMS'26 -> VLDB
+    function venueOf(element) {
+      return text(element, '.pub-series').split(/\s+/)[0].replace(/'\d+$/, '');
+    }
+
     const entries = Array.from(document.querySelectorAll('#published-list li.pub'));
+    entries.forEach(function (element) {
+      element.dataset.venue = venueOf(element);
+    });
 
     // Collect publication data from the entries rendered in the page
     const publications = entries.map(function (element) {
@@ -108,64 +126,123 @@ content_class: wide
     const unpublished = document.getElementById('unpublished');
     const message = document.getElementById('search-result-message');
     const facets = document.querySelector('.facets');
-    const facetList = document.getElementById('pub-filters');
     const facetToggle = document.querySelector('.facets-toggle');
     const facetCurrent = document.querySelector('.facets-current');
-    const filterButtons = Array.from(document.querySelectorAll('.pub-filter'));
-    let activeTag = '';
+    const moreButton = document.querySelector('.facets-more');
 
-    function hasTag(element, tag) {
-      return !tag || tagsOf(element).indexOf(tag) !== -1;
+    function count(list, has, value) {
+      return list.filter(function (e) { return has(e, value); }).length;
     }
 
-    function matchesTag(element) {
-      return hasTag(element, activeTag);
+    // One group of filters per facet; one value can be selected in each group.
+    const groups = [
+      { param: 'area', has: function (e, tag) { return tagsOf(e).indexOf(tag) !== -1; } },
+      { param: 'venue', has: function (e, venue) { return e.dataset.venue === venue; } },
+    ];
+    groups.forEach(function (group) {
+      group.list = document.querySelector('.pub-filters[data-param="' + group.param + '"]');
+      group.value = '';
+    });
+
+    // Venue buttons, one per venue in the published entries
+    const venues = groups[1];
+    entries.map(function (e) { return e.dataset.venue; })
+      .filter(function (venue, i, all) { return venue && all.indexOf(venue) === i; })
+      .sort(function (a, b) { return a.localeCompare(b); })
+      .forEach(function (venue) {
+        const button = venues.list.firstElementChild.cloneNode(true);
+        button.dataset.value = venue;
+        button.setAttribute('aria-pressed', 'false');
+        button.querySelector('.facet-name').textContent = venue;
+        venues.list.appendChild(button);
+      });
+
+    // In each group the values with the most papers come first; ties keep their order
+    groups.forEach(function (group) {
+      group.buttons = Array.from(group.list.querySelectorAll('.pub-filter'));
+      group.buttons.slice(1)
+        .map(function (button, i) {
+          return { button: button, i: i, n: count(entries, group.has, button.dataset.value) };
+        })
+        .sort(function (a, b) { return b.n - a.n || a.i - b.i; })
+        .forEach(function (x) { group.list.appendChild(x.button); });
+    });
+
+    // Venues with a single paper are folded until "Show more" is clicked
+    const folded = venues.buttons.slice(1).filter(function (button) {
+      return count(entries, venues.has, button.dataset.value) < 2;
+    });
+    folded.forEach(function (button) { button.classList.add('folded'); });
+
+    function setExpanded(expanded) {
+      venues.list.classList.toggle('expanded', expanded);
+      moreButton.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      moreButton.textContent = expanded ? 'Show fewer' : 'Show ' + folded.length + ' more';
     }
 
-    // Research areas with the most papers come first; ties keep the order of all_tags
-    filterButtons.slice(1)
-      .map(function (button, i) {
-        return { button: button, i: i, n: entries.filter(function (e) { return hasTag(e, button.dataset.tag); }).length };
-      })
-      .sort(function (a, b) { return b.n - a.n || a.i - b.i; })
-      .forEach(function (x) { facetList.appendChild(x.button); });
+    if (folded.length) {
+      moreButton.hidden = false;
+      setExpanded(false);
+      moreButton.addEventListener('click', function () {
+        setExpanded(!venues.list.classList.contains('expanded'));
+      });
+    }
 
-    // Number of papers per research area among those matching the search (all papers when the
-    // search is empty). The bar under each area is its count relative to the largest area.
+    // Whether a paper matches the selected values of all groups but `except`
+    function matches(element, except) {
+      return groups.every(function (group) {
+        return group === except || !group.value || group.has(element, group.value);
+      });
+    }
+
+    // Number of papers per value among those matching the search (all papers when the search is
+    // empty) and the values selected in the other groups. The bar under each value is its count
+    // relative to the largest value in its group.
     function updateCounts(matching) {
-      const counts = filterButtons.map(function (button) {
-        return matching.filter(function (e) { return hasTag(e, button.dataset.tag); }).length;
+      groups.forEach(function (group) {
+        const pool = matching.filter(function (e) { return matches(e, group); });
+        const counts = group.buttons.map(function (button, i) {
+          return i === 0 ? pool.length : count(pool, group.has, button.dataset.value);
+        });
+        const largest = Math.max.apply(null, counts.slice(1));
+        group.buttons.forEach(function (button, i) {
+          button.querySelector('.count').textContent = counts[i];
+          button.style.setProperty('--share', largest ? counts[i] / largest : 0);
+          button.classList.toggle('empty', counts[i] === 0);
+        });
       });
-      const largest = Math.max.apply(null, counts.slice(1));
-      filterButtons.forEach(function (button, i) {
-        button.querySelector('.count').textContent = counts[i];
-        button.style.setProperty('--share', largest ? counts[i] / largest : 0);
-        button.classList.toggle('empty', counts[i] === 0);
-      });
+    }
+
+    function selected() {
+      return groups.map(function (group) { return group.value; }).filter(Boolean);
     }
 
     function applyFilter() {
       entries.forEach(function (element) {
-        element.hidden = !matchesTag(element);
+        element.hidden = !matches(element);
       });
       document.querySelectorAll('#published-list .pub-group').forEach(function (group) {
         group.hidden = !group.querySelector('li.pub:not([hidden])');
       });
-      unpublished.hidden = !!activeTag;
-      filterButtons.forEach(function (button) {
-        button.setAttribute('aria-pressed', button.dataset.tag === activeTag ? 'true' : 'false');
+      unpublished.hidden = selected().length > 0;
+      groups.forEach(function (group) {
+        group.buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.dataset.value === group.value ? 'true' : 'false');
+        });
       });
-      facetCurrent.textContent = activeTag || 'All';
+      facetCurrent.textContent = selected().join(' · ') || 'All';
     }
 
-    function setTag(tag) {
-      activeTag = tag;
+    function setFilter(group, value) {
+      group.value = value;
       const url = new URL(window.location.href);
-      if (tag) {
-        url.searchParams.set('area', tag);
-      } else {
-        url.searchParams.delete('area');
-      }
+      groups.forEach(function (g) {
+        if (g.value) {
+          url.searchParams.set(g.param, g.value);
+        } else {
+          url.searchParams.delete(g.param);
+        }
+      });
       history.replaceState(null, '', url);
       applyFilter();
       runSearch();
@@ -185,8 +262,8 @@ content_class: wide
 
       const found = fuse.search(query).map(function (result) { return result.item.element; });
       updateCounts(found);
-      const results = found.filter(matchesTag);
-      const scope = activeTag ? ` in ${activeTag}` : '';
+      const results = found.filter(function (e) { return matches(e); });
+      const scope = selected().length ? ` in ${selected().join(', ')}` : '';
       if (results.length === 0) {
         message.innerText = `No results found for "${query}"${scope}.`;
       } else if (results.length === 1) {
@@ -211,10 +288,12 @@ content_class: wide
       setMenuOpen(!facets.classList.contains('open'));
     });
 
-    filterButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        setTag(button.dataset.tag);
-        setMenuOpen(false);
+    groups.forEach(function (group) {
+      group.buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setFilter(group, button.dataset.value);
+          setMenuOpen(false);
+        });
       });
     });
 
@@ -225,7 +304,8 @@ content_class: wide
         return;
       }
       searchInput.value = '';
-      setTag(tag.dataset.tag);
+      groups[1].value = '';
+      setFilter(groups[0], tag.dataset.tag);
       document.querySelector('.publications').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
@@ -237,12 +317,15 @@ content_class: wide
       }
     });
 
-    updateCounts(entries);
-
-    // Filter given in the URL, e.g. /publications/?area=AutoML
-    const fromUrl = new URL(window.location.href).searchParams.get('area');
-    if (fromUrl && filterButtons.some(function (b) { return b.dataset.tag === fromUrl; })) {
-      setTag(fromUrl);
-    }
+    // Filters given in the URL, e.g. /publications/?area=AutoML&venue=SIGMOD
+    const params = new URL(window.location.href).searchParams;
+    groups.forEach(function (group) {
+      const value = params.get(group.param);
+      if (value && group.buttons.some(function (b) { return b.dataset.value === value; })) {
+        group.value = value;
+      }
+    });
+    applyFilter();
+    runSearch();
   });
 </script>
