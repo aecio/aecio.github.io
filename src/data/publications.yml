@@ -13,7 +13,7 @@ all_tags:
   - "Data Integration"
   - "Sketching & Algorithms"
   - "AutoML"
-  - "Human-in-the-Loop"
+  - "Interactive Systems"
   - "Web Crawling & Search"
 
 published:
@@ -53,7 +53,7 @@ published:
 
       - title: "HILTS: Human-LLM Collaboration for Effective Data Labeling"
         authors: Juliana Barbosa, Eduarda Ramos, Grace Fan, Aécio Santos, Juliana Freire
-        tags: ["Human-in-the-Loop", "LLMs & Agents"]
+        tags: ["Interactive Systems", "LLMs & Agents"]
         series: InfoSys
         venue: Information Systems, Volume 138, 102660, DOI:10.1016/j.is.2025.102660
         scidirect_url: https://doi.org/10.1016/j.is.2025.102660
@@ -78,7 +78,7 @@ published:
 
       - title: "Interactive Data Harmonization with LLM Agents: Opportunities and Challenges"
         authors: Aécio Santos, Eduardo H. M. Pena, Roque Lopez, Juliana Freire
-        tags: ["Data Integration", "LLMs & Agents", "Human-in-the-Loop"]
+        tags: ["Data Integration", "LLMs & Agents", "Interactive Systems"]
         series: NOVAS'25
         venue: Novel Optimizations for Visionary AI Systems Workshop
         comments: Presented at NOVAS'25 (co-located with SIGMOD/PODS 2025)
@@ -220,7 +220,7 @@ published:
     articles:
       - title: Towards Evaluating Exploratory Model Building Process with AutoML Systems
         authors: Sunsoo (Ray) Hong, Sonia Castelo, Vito D’Orazio, Christopher Benthune, Aécio Santos, Scott Langevin, David Jonker, Enrico Bertini, and Juliana Freire
-        tags: ["AutoML", "Human-in-the-Loop"]
+        tags: ["AutoML", "Interactive Systems"]
         series: ArXiv
         venue: 2009.00449
         arxiv_url: https://arxiv.org/abs/2009.00449
@@ -230,7 +230,7 @@ published:
     articles:
       - title: "Visus: An Interactive System for Automatic Machine Learning Model Building and Curation"
         authors: Aécio Santos, Sonia Castelo, Cristian Felix, Jorge H. P. Ono, Bowen Yu, Ray Hong, Cláudio Silva, Enrico Bertini, and Juliana Freire
-        tags: ["AutoML", "Human-in-the-Loop"]
+        tags: ["AutoML", "Interactive Systems"]
         series: HILDA'19
         venue: Proceedings of the Workshop on Human-In-the-Loop Data Analytics
         comments: Presented at <a href="https://hilda.io/2019/">HILDA 2019</a> (co-located with SIGMOD'2019), in Amsterdam.
@@ -287,7 +287,7 @@ published:
 
       - title: Interactive Exploration for Domain Discovery on the Web
         authors: Yamuna Krishnamurthy, Kien Pham, Aécio Santos, and Juliana Freire
-        tags: ["Web Crawling & Search", "Human-in-the-Loop"]
+        tags: ["Web Crawling & Search", "Interactive Systems"]
         series: IDEA'16
         venue: KDD 2016 Workshop on Interactive Data Exploration and Analytics
         pdf_url: "/static/pdfs/idea2016-ddt.pdf"
