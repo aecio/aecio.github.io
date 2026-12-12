@@ -15,7 +15,7 @@ Hey! 👋🏽 I’m Aécio (pronounced *ah-eh-see-oh*), a Postdoctoral Researche
 <div class="areas">
   <section class="area">
     <h3>LLMs &amp; Agents</h3>
-    <p>Language models and agents that automate data-intensive tasks, from schema matching to buidling data science pipelines.</p>
+    <p>Language models and agents that automate data-intensive tasks, from schema matching to building data science pipelines.</p>
     <a class="area-link" href="{{ site.base_url }}/publications/?area=LLMs%20%26%20Agents">See papers</a>
   </section>
   <section class="area">
@@ -45,7 +45,7 @@ Hey! 👋🏽 I’m Aécio (pronounced *ah-eh-see-oh*), a Postdoctoral Researche
   </section>
   <section class="area">
     <h3>Interactive Systems</h3>
-    <p>Systems in which people and models work together to perform data-intensive workflows.</p>
+    <p>Systems in which people and models work together to perform data-intensive tasks.</p>
     <a class="area-link" href="{{ site.base_url }}/publications/?area=Interactive%20Systems">See papers</a>
   </section>
 </div>
