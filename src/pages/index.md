@@ -6,17 +6,46 @@ content_type: markdown
 profile: true
 content_class: about
 ---
-Hey! 👋🏽 I’m Aécio (pronounced as in: *ah-eh-see-oh*).
+## About Me
 
-## Professional Experience
+Hey! 👋🏽 I’m Aécio (pronounced *ah-eh-see-oh*), a Postdoctoral Researcher in the Database Architectures group at [CWI](https://www.cwi.nl/en/) in Amsterdam. I build reliable AI systems and algorithms that help people find, integrate and analyze data. Before CWI, I was a Research Engineer at New York University, working on DARPA's Memex, D3M and ASKEM programs and ARPA-H's Biomedical Data Fabric Toolbox, and before that a Software Engineer at [Zunnit Technologies](https://web.archive.org/web/20150226205818/http://www.zunnit.com/index_en.html), a Brazilian news-recommendation start-up. I received a Ph.D. in Computer Science from [New York University (NYU)](https://nyu.edu), advised by Prof. Juliana Freire. During my Ph.D., I was fortunate to be mentored by [Chris Musco](https://www.chrismusco.com/) and [Flip Korn](https://research.google/people/106040/). Before that, I received a Master's in Computer Science from [UFMG](http://dcc.ufmg.br/dcc/) and a Technology Degree from [IFPI](http://ifpi.edu.br/).
 
-I am a Postdoctoral Researcher in the Database Architectures group at [Centrum Wiskunde & Informatica (CWI)](https://www.cwi.nl/en/) in Amsterdam. Previously, I was a Research Engineer at New York University (NYU) in New York City, where I worked on multiple research and development programs, including DARPA’s Memex, D3M, ASKEM and ARPAH-H's Biomedical Data Fabric Toolbox. Before that, I worked as a Software Engineer at a Brazilian start-up called [Zunnit Technologies](https://web.archive.org/web/20150226205818/http://www.zunnit.com/index_en.html), where we built a scalable news recommendation platform used by major Brazilian media companies.
+## Research Areas
 
-
-## Education
-
-I received a Ph.D. in Computer Science from New York University's Tandon School of Engineering, advised by Prof. Juliana Freire. Throughout my Ph.D., I've been fortunate to have been mentored by [Chris Musco](https://www.chrismusco.com/) and [Flip Korn](https://research.google/people/106040/). Previously, I received a Master's Degree in Computer Science from the [Federal University of Minas Gerais (UFMG)](http://dcc.ufmg.br/dcc/), and a *Technology Degree* in Analysis and Development of Systems from [Federal Institute of Piauí (IFPI)](http://ifpi.edu.br/).
-
-## Research Experience
-
-I've had the opportunity to work in several research projects which resulted in various <a href="{{ site.base_url }}/publications">publications</a> in top-tier research venues, which include *VLDB*, *SIGMOD*, *ICDE*, *PODS*, *The Web Conference (WWW)*, *SIGIR*, *WSDM*, *CIKM*, *SPIRE*, and *Information Retrieval Journal*. I'm interested in solving complex problems (which usually involve dealing with large amounts of data) that lie in the intersection of research areas such as *Information Retrieval*, *Machine Learning*, *Data Management*, and *Information Visualization*.
+<div class="areas">
+  <section class="area">
+    <h3>LLMs &amp; Agents</h3>
+    <p>Language models and agents that automate data-intensive tasks, from schema matching to buidling data science pipelines.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=LLMs%20%26%20Agents">See papers</a>
+  </section>
+  <section class="area">
+    <h3>Data Discovery</h3>
+    <p>Search engines that find the datasets relevant to a task, including ones that join or correlate with data you already have.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=Data%20Discovery">See papers</a>
+  </section>
+  <section class="area">
+    <h3>Web Crawling &amp; Search</h3>
+    <p>Focused crawlers that learn to find domain-specific content on the web, and studies of how web pages change over time.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=Web%20Crawling%20%26%20Search">See papers</a>
+  </section>
+  <section class="area">
+    <h3>Sketching &amp; Algorithms</h3>
+    <p>Sketches and sampling methods that estimate joins, inner products, correlations and mutual information across large tables.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=Sketching%20%26%20Algorithms">See papers</a>
+  </section>
+  <section class="area">
+    <h3>Data Integration</h3>
+    <p>Methods and tools for matching schemas and harmonizing values, so that datasets from different sources can be combined.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=Data%20Integration">See papers</a>
+  </section>
+  <section class="area">
+    <h3>AutoML</h3>
+    <p>Systems that build machine learning pipelines automatically, and ways to make their search for good models faster.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=AutoML">See papers</a>
+  </section>
+  <section class="area">
+    <h3>Interactive Systems</h3>
+    <p>Systems in which people and models work together to perform data-intensive workflows.</p>
+    <a class="area-link" href="{{ site.base_url }}/publications/?area=Interactive%20Systems">See papers</a>
+  </section>
+</div>

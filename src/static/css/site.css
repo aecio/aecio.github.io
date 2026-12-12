@@ -835,6 +835,66 @@ main.wide {
   font-size: 0.8rem;
 }
 
+/* research-area cards on the home page; each links to the publications filter */
+.areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+/* an odd last card fills the whole row */
+.area:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.area:hover {
+  border-color: color-mix(in srgb, var(--wing) 45%, var(--line));
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.area h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.area p {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.area-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.area-link::after {
+  content: " \2192";
+}
+
+.area-link:hover {
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--wing);
+  border-color: var(--wing);
+}
+
 /* software and datasets inside a project: name and labels on the left, links lined up on the right */
 .artifacts {
   display: flex;
@@ -1120,6 +1180,10 @@ main.wide {
 
 @media (max-width: 760px) {
   .artifact {
+    grid-template-columns: 1fr;
+  }
+
+  .areas {
     grid-template-columns: 1fr;
   }
 
