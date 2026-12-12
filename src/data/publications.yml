@@ -27,6 +27,15 @@ published:
         arxiv_url: https://arxiv.org/abs/2610.14115
         pdf_url: https://arxiv.org/pdf/2610.14115
 
+      - title: "Data Gatherer Revisited: Scalable Dataset Reference Extraction from Biomedical Literature"
+        authors: Pietro Marini, Mike A. Nalls, Mette Peters, Nicole Contaxis, Aécio Santos, Juliana Freire
+        tags: ["Data Discovery", "LLMs & Agents"]
+        series: BioDMS'26
+        venue: Workshop on Biomedical Data Management Systems
+        comments: Presented at BioDMS'26 (co-located with VLDB 2026)
+        pdf_url: https://www.vldb.org/2026/Workshops/VLDB-Workshops-2026/BioDMS/BioDMS26_13.pdf
+        code_url: https://github.com/VIDA-NYU/data-gatherer
+
       - title: "Quantizing Sampling-Based Inner Product Sketches"
         authors: Gabriel M. Silva, Aécio Santos, Majid Daliri, Juliana Freire, Christopher Musco
         tags: ["Sketching & Algorithms"]
